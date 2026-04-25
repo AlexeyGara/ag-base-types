@@ -1,0 +1,29 @@
+/*
+ * Copyright © 2026 Alexey Gara (www.github.com/AlexeyGara)
+ * Licensed under the MIT License.
+ * See LICENSE file in the project root for full license information.
+ * Project: AG-Base-Types
+ * File: tsconfig.json.ts
+ * Path:
+ * Author: alexeygara
+ * Last modified: 2026-04-25 01:27
+ */
+
+{
+	"extends": "@alexey-gara/ag-eslint-ts/tsconfig.json",
+	"compilerOptions": {
+		"declaration": true,
+		"strict": true
+	},
+	"include": [
+		"global.d.ts",
+		"init.ts",
+		"init-integer.ts",
+		"init-numeric.ts",
+		"init_angle.ts",
+		"init-color.ts",
+		"init-ratio.ts",
+		"init-utils.ts",
+		"test/**/*"
+	]
+}

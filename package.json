@@ -1,0 +1,40 @@
+{
+  "name": "@alexey-gara/ag-base-types",
+  "version": "1.0.0",
+  "description": "Global base types",
+  "main": "init.ts",
+  "types": "global.d.ts",
+  "files": [
+    "global.d.ts",
+    "init.ts",
+    "init-integer.ts",
+    "init-numeric.ts",
+    "init_angle.ts",
+    "init-color.ts",
+    "init-ratio.ts",
+    "init-utils.ts"
+  ],
+  "scripts": {
+    "type-check": "tsc -p tsconfig.json --noEmit",
+    "type-check:watch": "npm run type-check -- --watch",
+    "lint": "eslint ./",
+    "lint:fix": "eslint ./ --fix",
+    "test": "jest",
+    "test:coverage": "jest --coverage && open coverage/lcov-report/index.html",
+    "deploy": "node deploy.cjs"
+  },
+  "keywords": [],
+  "author": "Alexey Gara",
+  "license": "MIT",
+  "packageManager": "pnpm@10.30.3",
+  "devDependencies": {
+    "@alexey-gara/ag-eslint-ts": "^1.0.6",
+    "eslint": "8.57.1",
+    "prettier": "3.5.3",
+    "typescript": "4.9.5",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "jest-skipped-reporter": "^0.0.5"
+  }
+}
