@@ -1226,12 +1226,17 @@ describe('Ratio & Alpha types', () => {
 				return value + increment as alpha;
 			});
 
-			const testCases:TestCase<alpha>[] = getTestCases(0, 1,
-															 0.35 as alpha, 0.56 as alpha,
-															 0.91 as alpha,
-															 0.99 as alpha, 0.01 as alpha,
-															 1 as alpha,
-															 overflowCallback);
+			const testCases:TestCase<alpha>[] = [
+				...getTestCases(0, 1,
+											 0.35 as alpha, 0.56 as alpha,
+											 0.91 as alpha,
+											 0.99 as alpha, 0.01 as alpha,
+											 1 as alpha,
+											 overflowCallback),
+				{ source: -0.5 as alpha, increment: 0.1 as alpha, resultOrError: 0 },
+				{ source: -0.5 as alpha, increment: 0.1 as alpha, throwOrHandle: true, resultOrError: 'error' },
+				{ source: -0.5 as alpha, increment: 0.1 as alpha, throwOrHandle: overflowCallback, shouldHandled: true },
+			];
 
 			const testMethod = jest.fn(plusAlpha);
 
@@ -1257,12 +1262,17 @@ describe('Ratio & Alpha types', () => {
 				return value + increment as percent;
 			});
 
-			const testCases:TestCase<percent>[] = getTestCases(0, 100,
-															   35 as percent, 56 as percent,
-															   91 as percent,
-															   99.9 as percent, 0.1 as percent,
-															   100.0 as percent,
-															   overflowCallback);
+			const testCases:TestCase<percent>[] = [
+				...getTestCases(0, 100,
+												 35 as percent, 56 as percent,
+												 91 as percent,
+												 99.9 as percent, 0.1 as percent,
+												 100.0 as percent,
+												 overflowCallback),
+				{ source: -10 as percent, increment: 1 as percent, resultOrError: 0 },
+				{ source: -10 as percent, increment: 1 as percent, throwOrHandle: true, resultOrError: 'error' },
+			{ source: -10 as percent, increment: 1 as percent, throwOrHandle: overflowCallback, shouldHandled: true },
+		];
 
 			const testMethod = jest.fn(plusPercent);
 
@@ -1288,12 +1298,17 @@ describe('Ratio & Alpha types', () => {
 				return value + increment as alpha100;
 			});
 
-			const testCases:TestCase<alpha100>[] = getTestCases(0, 100,
-															   35 as alpha100, 56 as alpha100,
-															   91 as alpha100,
-															   99.9 as alpha100, 0.1 as alpha100,
-															   100.0 as alpha100,
-															   overflowCallback);
+			const testCases:TestCase<alpha100>[] = [
+				...getTestCases(0, 100,
+												 35 as alpha100, 56 as alpha100,
+												 91 as alpha100,
+												 99.9 as alpha100, 0.1 as alpha100,
+												 100.0 as alpha100,
+												 overflowCallback),
+				{ source: -10 as alpha100, increment: 1 as alpha100, resultOrError: 0 },
+				{ source: -10 as alpha100, increment: 1 as alpha100, throwOrHandle: true, resultOrError: 'error' },
+				{ source: -10 as alpha100, increment: 1 as alpha100, throwOrHandle: overflowCallback, shouldHandled: true },
+		];
 
 			const testMethod = jest.fn(plusAlpha100);
 
@@ -1317,14 +1332,80 @@ describe('Ratio & Alpha types', () => {
 
 			describe('\'alpha\' type testing', () => {
 
+					const overflowCallback:OverflowCallback<alpha> = jest.fn((value:alpha, decrement:alpha) => {
+						return value - decrement as alpha;
+					});
+					const testCases:TestCase<alpha>[] = [
+						{ source: 0.7 as alpha, increment: 0.2 as alpha, resultOrError: 0.5 as alpha },
+						{ source: 0.7 as alpha, increment: 0.2 as alpha, throwOrHandle: true, resultOrError: 0.5 as alpha },
+						{ source: 0.7 as alpha, increment: 0.2 as alpha, throwOrHandle: overflowCallback, resultOrError: 0.5 as alpha },
+						{ source: 0.1 as alpha, increment: 0.2 as alpha, resultOrError: 0 },
+						{ source: 0.1 as alpha, increment: 0.2 as alpha, throwOrHandle: true, resultOrError: 'error' },
+						{ source: 0.1 as alpha, increment: 0.2 as alpha, throwOrHandle: overflowCallback, shouldHandled: true },
+						{ source: 0.9 as alpha, increment: -0.2 as alpha, resultOrError: 1 },
+						{ source: 0.9 as alpha, increment: -0.2 as alpha, throwOrHandle: true, resultOrError: 'error' },
+						{ source: 0.9 as alpha, increment: -0.2 as alpha, throwOrHandle: overflowCallback, shouldHandled: true },
+					];
+					const testMethod = jest.fn(minusAlpha);
+
+					test.each(testCases)(
+						`value '$source' minus '$increment' must give '$resultOrError'`,
+						({ source, increment, throwOrHandle, resultOrError, shouldHandled }) => {
+							resolveOperateTestResult(testMethod, source, increment, throwOrHandle, resultOrError, shouldHandled);
+						}
+					);
 			});
 
 			describe('\'percent\' type testing', () => {
 
+					const overflowCallback:OverflowCallback<percent> = jest.fn((value:percent, decrement:percent) => {
+						return value - decrement as percent;
+					});
+					const testCases:TestCase<percent>[] = [
+						{ source: 70 as percent, increment: 20 as percent, resultOrError: 50 as percent },
+						{ source: 70 as percent, increment: 20 as percent, throwOrHandle: true, resultOrError: 50 as percent },
+						{ source: 70 as percent, increment: 20 as percent, throwOrHandle: overflowCallback, resultOrError: 50 as percent },
+						{ source: 10 as percent, increment: 20 as percent, resultOrError: 0 },
+						{ source: 10 as percent, increment: 20 as percent, throwOrHandle: true, resultOrError: 'error' },
+						{ source: 10 as percent, increment: 20 as percent, throwOrHandle: overflowCallback, shouldHandled: true },
+						{ source: 90 as percent, increment: -20 as percent, resultOrError: 100 },
+						{ source: 90 as percent, increment: -20 as percent, throwOrHandle: true, resultOrError: 'error' },
+						{ source: 90 as percent, increment: -20 as percent, throwOrHandle: overflowCallback, shouldHandled: true },
+					];
+					const testMethod = jest.fn(minusPercent);
+
+					test.each(testCases)(
+						`value '$source' minus '$increment' must give '$resultOrError'`,
+						({ source, increment, throwOrHandle, resultOrError, shouldHandled }) => {
+							resolveOperateTestResult(testMethod, source, increment, throwOrHandle, resultOrError, shouldHandled);
+						}
+					);
 			});
 
 			describe('\'alpha100\' type testing', () => {
 
+					const overflowCallback:OverflowCallback<alpha100> = jest.fn((value:alpha100, decrement:alpha100) => {
+						return value - decrement as alpha100;
+					});
+					const testCases:TestCase<alpha100>[] = [
+						{ source: 70 as alpha100, increment: 20 as alpha100, resultOrError: 50 as alpha100 },
+						{ source: 70 as alpha100, increment: 20 as alpha100, throwOrHandle: true, resultOrError: 50 as alpha100 },
+						{ source: 70 as alpha100, increment: 20 as alpha100, throwOrHandle: overflowCallback, resultOrError: 50 as alpha100 },
+						{ source: 10 as alpha100, increment: 20 as alpha100, resultOrError: 0 },
+						{ source: 10 as alpha100, increment: 20 as alpha100, throwOrHandle: true, resultOrError: 'error' },
+						{ source: 10 as alpha100, increment: 20 as alpha100, throwOrHandle: overflowCallback, shouldHandled: true },
+						{ source: 90 as alpha100, increment: -20 as alpha100, resultOrError: 100 },
+						{ source: 90 as alpha100, increment: -20 as alpha100, throwOrHandle: true, resultOrError: 'error' },
+						{ source: 90 as alpha100, increment: -20 as alpha100, throwOrHandle: overflowCallback, shouldHandled: true },
+					];
+					const testMethod = jest.fn(minusAlpha100);
+
+					test.each(testCases)(
+						`value '$source' minus '$increment' must give '$resultOrError'`,
+						({ source, increment, throwOrHandle, resultOrError, shouldHandled }) => {
+							resolveOperateTestResult(testMethod, source, increment, throwOrHandle, resultOrError, shouldHandled);
+						}
+					);
 			});
 		});
 
@@ -1332,6 +1413,18 @@ describe('Ratio & Alpha types', () => {
 
 			describe('\'percent\' type testing', () => {
 
+					const testMethod = jest.fn(roundPercent);
+					test.each([
+						{ source: 45.4 as percent, floorRound: undefined, result: 45 },
+						{ source: 45.5 as percent, floorRound: undefined, result: 46 },
+						{ source: 45.9 as percent, floorRound: true, result: 45 },
+						{ source: 100 as percent, floorRound: true, result: 100 },
+					])(
+						`round '$source' (floor '$floorRound') should give '$result'`,
+						({ source, floorRound, result }) => {
+							expect(testMethod(source, floorRound)).toEqual(result);
+						}
+					);
 			});
 		});
 	});
