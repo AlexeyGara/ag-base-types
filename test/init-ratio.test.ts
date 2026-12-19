@@ -1414,15 +1414,16 @@ describe('Ratio & Alpha types', () => {
 			describe('\'percent\' type testing', () => {
 
 					const testMethod = jest.fn(roundPercent);
-					test.each([
+						const testCases:Array<{ source:percent; floorRound:true | undefined; result:number }> = [
 						{ source: 45.4 as percent, floorRound: undefined, result: 45 },
 						{ source: 45.5 as percent, floorRound: undefined, result: 46 },
 						{ source: 45.9 as percent, floorRound: true, result: 45 },
 						{ source: 100 as percent, floorRound: true, result: 100 },
-					])(
+						];
+						test.each(testCases)(
 						`round '$source' (floor '$floorRound') should give '$result'`,
 						({ source, floorRound, result }) => {
-							expect(testMethod(source, floorRound)).toEqual(result);
+								expect(testMethod(source, floorRound)).toEqual(result);
 						}
 					);
 			});

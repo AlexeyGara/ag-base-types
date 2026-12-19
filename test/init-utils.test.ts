@@ -8,7 +8,7 @@
  * Author: alexeygara
  */
 
-type InitUtilities = typeof import('../init-utils').init_utils;
+type InitUtilities = (target:Global) => void;
 
 let initUtilities:InitUtilities | undefined;
 
@@ -31,7 +31,7 @@ beforeAll(() => {
 	});
 
 	jest.isolateModules(() => {
-		initUtilities = jest.requireActual<typeof import('../init-utils')>('../init-utils').init_utils;
+		initUtilities = jest.requireActual<{ init_utils:InitUtilities }>('../init-utils').init_utils;
 	});
 
 	// The first load installs the missing Array.isArray fallback and last(),
@@ -47,7 +47,7 @@ beforeAll(() => {
 		configurable: true,
 	});
 	jest.isolateModules(() => {
-		initUtilities = jest.requireActual<typeof import('../init-utils')>('../init-utils').init_utils;
+		initUtilities = jest.requireActual<{ init_utils:InitUtilities }>('../init-utils').init_utils;
 	});
 
 	if(!initUtilities) {
@@ -61,15 +61,15 @@ describe('General utility functions', () => {
 	describe('asDefault', () => {
 
 		it('returns the fallback for empty and positive-infinity values', () => {
-			expect(asDefault(Number.NaN, 'fallback')).toBe('fallback');
-			expect(asDefault(null, 'fallback')).toBe('fallback');
-			expect(asDefault(undefined, 'fallback')).toBe('fallback');
-			expect(asDefault(Number.POSITIVE_INFINITY as Infinity, 'fallback')).toBe('fallback');
+			expect(asDefault(Number.NaN, 0)).toBe(0);
+			expect(asDefault(null, 0)).toBe(0);
+			expect(asDefault(undefined, 0)).toBe(0);
+			expect(asDefault(Number.POSITIVE_INFINITY as Infinity, 0)).toBe(0);
 		});
 
 		it('preserves defined values, including negative infinity', () => {
-			expect(asDefault('value', 'fallback')).toBe('value');
-			expect(asDefault(Number.NEGATIVE_INFINITY as Infinity, 0)).toBe(Number.NEGATIVE_INFINITY);
+			expect(asDefault<string>('value', 'fallback')).toBe('value');
+			expect(asDefault<number>(Number.NEGATIVE_INFINITY, 0)).toBe(Number.NEGATIVE_INFINITY);
 		});
 	});
 

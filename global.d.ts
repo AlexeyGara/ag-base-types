@@ -341,11 +341,11 @@ type Null = 			null | undefined;
 type NotNull<T> = 		T extends Null ? never : T;
 /** A type for values that can be not defined or null (alise for _T | null | undefined_) */
 type OrNull<T> = 		T | Null;
-/** A type representing 'Never-Define-Value' or 'Not-A-Number' values (alise for _NaN | null | undefined_) */
-type Empty = 			Null | ExtNaN;
-/** A type for exclude a not defined values or Not-A-Number values */
+/** Values that can be excluded statically; TypeScript represents NaN and infinities as `number`. */
+type Empty = 			Null;
+/** Excludes values that TypeScript can represent distinctly as not defined. */
 type NotEmpty<T> = 		T extends Empty ? never : T;
-/** A type representing a values that can be not defined or can be a 'Not-A-Number' (alias for _T | NaN | null | undefined_) */
+/** A type that can be not defined; runtime helpers also check NaN and infinity where needed. */
 type OrEmpty<T> = 		T | Empty;
 
 type ExtArray<T> = 		Array<T> & { first:() => T | undefined; last:() => T | undefined };
@@ -393,11 +393,11 @@ type FuncReturnType<F> = 		F extends (...args:any) => infer R ? R : never;//esli
 
 function asDefault<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T>;
 function isDefined<T>(object:T|Empty):object is NotEmpty<T>;
-function isDefinedAs<T>(object:NotEmpty<T>|Empty):object is T;
+function isDefinedAs<T>(object:NotEmpty<T>|Empty):object is NotEmpty<T>;
 function notDefined<T>(object:T|Empty):object is never;
 
-function isAFunction<T extends AnyFunction>(func:T|Empty):func is T;
-function notAFunction<T extends AnyFunction>(func:T|Empty):boolean;
+function isAFunction<T extends AnyFunction = AnyFunction>(func:unknown):func is T;
+function notAFunction(func:unknown):boolean;
 
 function isArray<T>(arg:T|Array<T>|Empty):arg is Array<T>;
 function extArray<T>(source:T|Array<T>, ...sourceElements:Array<T>):ExtArray<T>;

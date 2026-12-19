@@ -24,6 +24,6 @@
 		"init-color.ts",
 		"init-ratio.ts",
 		"init-utils.ts",
-		"test/**/*"
+		"test/**/*.test.ts"
 	]
 }

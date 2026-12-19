@@ -24,6 +24,20 @@ module.exports = {
     '<rootDir>/**/?(*.)+(spec|test).ts?(x)'
   ],
 
+  collectCoverageFrom: [
+    '<rootDir>/init*.ts',
+    '!<rootDir>/test/**'
+  ],
+
+  coverageThreshold: {
+    global: {
+      branches: 100,
+      functions: 100,
+      lines: 100,
+      statements: 100
+    }
+  },
+
   moduleNameMapper: {  },
 
   transform: {
