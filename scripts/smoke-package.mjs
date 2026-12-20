@@ -1,3 +1,7 @@
+// Packs the library (prepack runs the build) and checks its CJS, ESM, and TypeScript entry points.
+// Uses a temporary npm cache and consumer install tree, then removes both.
+// Run with `pnpm smoke` or as part of `pnpm verify`.
+
 import { execFileSync } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

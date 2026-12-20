@@ -1,3 +1,7 @@
+// Compiles the CJS and ESM builds from the two tsconfig.build.*.json files.
+// Recreates dist/, writes both outputs, and adds Node-compatible extensions to ESM imports.
+// Run with `pnpm build`; npm packaging also invokes it through `prepack`.
+
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';

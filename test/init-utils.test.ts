@@ -64,7 +64,7 @@ describe('General utility functions', () => {
 			expect(asDefault(Number.NaN, 0)).toBe(0);
 			expect(asDefault(null, 0)).toBe(0);
 			expect(asDefault(undefined, 0)).toBe(0);
-			expect(asDefault(Number.POSITIVE_INFINITY as Infinity, 0)).toBe(0);
+			expect(asDefault(Number.POSITIVE_INFINITY as number, 0)).toBe(0);
 		});
 
 		it('preserves defined values, including negative infinity', () => {

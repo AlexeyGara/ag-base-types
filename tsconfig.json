@@ -12,7 +12,8 @@
 {
 	"extends": "@alexey-gara/ag-eslint-ts/tsconfig.json",
 	"compilerOptions": {
-		"declaration": true,
+		"declaration": false,
+		"rootDir": ".",
 		"strict": true
 	},
 	"include": [
