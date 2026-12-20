@@ -1,3 +1,6 @@
+// Tests value, function, array, and membership helpers, including the Array fallbacks.
+// Initializes globals in Jest's test environment. Run with `pnpm test test/init-utils.test.ts`.
+
 /*
  * Copyright © 2026 Alexey Gara
  * Licensed under the MIT License.
@@ -60,16 +63,17 @@ describe('General utility functions', () => {
 
 	describe('asDefault', () => {
 
-		it('returns the fallback for empty and positive-infinity values', () => {
-			expect(asDefault(Number.NaN, 0)).toBe(0);
-			expect(asDefault(null, 0)).toBe(0);
-			expect(asDefault(undefined, 0)).toBe(0);
-			expect(asDefault(Number.POSITIVE_INFINITY as number, 0)).toBe(0);
+		it('returns the fallback for null, undefined, and non-finite numbers', () => {
+			expect(asDefault<number>(null, 7)).toBe(7);
+			expect(asDefault<number>(undefined, 7)).toBe(7);
+			expect(asDefault<number>(Number.NaN, 7)).toBe(7);
+			expect(asDefault<number>(Number.POSITIVE_INFINITY, 7)).toBe(7);
+			expect(asDefault<number>(Number.NEGATIVE_INFINITY, 7)).toBe(7);
 		});
 
-		it('preserves defined values, including negative infinity', () => {
+		it('preserves non-empty strings and finite nonzero numbers', () => {
 			expect(asDefault<string>('value', 'fallback')).toBe('value');
-			expect(asDefault<number>(Number.NEGATIVE_INFINITY, 0)).toBe(Number.NEGATIVE_INFINITY);
+			expect(asDefault<number>(-2.5, 7)).toBe(-2.5);
 		});
 	});
 

@@ -90,6 +90,8 @@ The numeric aliases are TypeScript literal unions containing representative valu
 
 The runtime helpers accept JavaScript numbers, including fractional values where appropriate. Integer conversions truncate toward zero and normalize to their documented bounds. Angle helpers normalize non-finite inputs to `0` in their default flow.
 
+`Empty` includes `null`, `undefined`, `0`, and `''`. `asDefault` returns the fallback for these values, `NaN`, and both infinities.
+
 ## Use as a dependency in another TypeScript project
 
 Add the package to the consuming project's runtime dependencies, then import it from an application entry point and initialize it:
@@ -126,9 +128,11 @@ pnpm verify
 
 `pnpm verify` checks TypeScript, applies the shared ESLint rules, runs Jest with 100% statement/branch/function/line coverage thresholds, builds both module formats, packs the npm artifact, and exercises CommonJS, ESM, TypeScript CommonJS, TypeScript ESM, and classic TypeScript module resolution.
 
+`pnpm type-check:declarations` checks `global.d.ts` with `skipLibCheck: false`. The test and build commands run this check, and the smoke checks validate the packed declarations as a consumer would.
+
 ## Releases and npm publishing
 
-The `verify` GitHub Actions workflow runs for pushes to `main`, pull requests, and reusable `workflow_call`s. The `publish npm package` workflow runs after a GitHub Release is published, calls `verify`, builds the package, and publishes it using GitHub OIDC. npm generates provenance when the source repository is public; this GitHub repository is currently private, so npm will omit provenance until the repository is made public.
+The `verify` GitHub Actions workflow runs for pushes to `main` and `develop`, pull requests, and reusable `workflow_call`s. The `publish npm package` workflow runs after a GitHub Release is published, calls `verify`, builds the package, and publishes it using GitHub OIDC. npm generates provenance when the source repository is public; this GitHub repository is currently private, so npm will omit provenance until the repository is made public.
 
 If the package is not yet present on npm, publish its initial version once from a trusted local session. Then configure npm Trusted Publishing for `@alexey-gara/ag-base-types` with:
 

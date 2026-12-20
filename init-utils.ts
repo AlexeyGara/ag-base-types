@@ -28,7 +28,8 @@ export function init_utils(target:Global):void {
 
 function asDefault_Impl<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T> {
 
-	if(object !== object || object === null || object === undefined || object === Number.POSITIVE_INFINITY) {
+	if(object !== object || object === null || object === undefined || object === 0 || object === '' ||
+	   (typeof object === "number" && !Number.isFinite(object))) {
 		return defaultValue as NotEmpty<T>;
 	}
 
@@ -37,17 +38,17 @@ function asDefault_Impl<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T>
 
 function isDefined_Impl<T>(object:T|Empty):object is NotEmpty<T> {
 
-	return object !== null && object !== undefined && object === object;
+	return object !== null && object !== undefined && object !== 0 && object !== '' && object === object;
 }
 
 function isDefinedAs_Impl<T>(object:NotEmpty<T>|Empty):object is NotEmpty<T> {
 
-	return object !== null && object !== undefined && object === object;
+	return object !== null && object !== undefined && object !== 0 && object !== '' && object === object;
 }
 
 function notDefined_Impl<T>(object:T|Empty):object is never {
 
-	return object !== object || object === null || object === undefined;
+	return object !== object || object === null || object === undefined || object === 0 || object === '';
 }
 
 function isAFunction_Impl<T extends AnyFunction = AnyFunction>(func:unknown):func is T {

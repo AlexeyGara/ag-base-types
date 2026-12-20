@@ -39,11 +39,14 @@
 		"url": "https://github.com/AlexeyGara/ag-base-types/issues"
 	},
 	"scripts": {
-		"type-check": "tsc -p tsconfig.json --noEmit",
+		"type-check": "tsc -p tsconfig.json --noEmit && pnpm type-check:declarations",
+		"type-check:declarations": "tsc -p tsconfig.declarations.json",
 		"type-check:watch": "tsc -p tsconfig.json --noEmit --watch",
 		"lint": "node scripts/lint.mjs",
 		"lint:fix": "node scripts/lint.mjs --fix",
+		"pretest": "pnpm type-check:declarations",
 		"test": "jest --runInBand",
+		"pretest:coverage": "pnpm type-check:declarations",
 		"test:coverage": "jest --coverage --runInBand",
 		"build": "node scripts/build.mjs",
 		"smoke": "node scripts/smoke-package.mjs",

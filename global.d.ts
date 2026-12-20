@@ -36,16 +36,6 @@ type NegativeHalfPi = 	-1.5707963267948966;
  * - approximate value */
 type DoublePi = 		6.283185307179586;
 
-// special numeric types:
-/** Positive Infinity numeric valued type */
-type PosInfinity = 		Number.POSITIVE_INFINITY;
-/** Negative Infinity numeric valued type */
-type NegInfinity = 		Number.NEGATIVE_INFINITY;
-/** Positive or Negative Infinity numeric valued type */
-type Infinity = 		PosInfinity | NegInfinity;
-/** Smart extended 'Not-A-Number' type */
-type ExtNaN = 			Number.NaN | Infinity | null | undefined;
-
 // extended numeric types:
 /** Truncated 4-bit signed integer number type to represent a positive integer values (__'NaN'__ excluded)
  * - range [0 .. 7]
@@ -195,7 +185,7 @@ type numeric = 			integer | numberMoreZero | numberZeroOrMore;
  * or 'true'-flag for error throwing if overflow is happen
  * @return The result of increased initial value by a value of the same type
  */
-function plusPInt(source:pint, increment:number, handleOverflowOrThrowError?:true | ((source:pint, increasingBy:number) => pint)):pint;
+declare function plusPInt(source:pint, increment:number, handleOverflowOrThrowError?:true | ((source:pint, increasingBy:number) => pint)):pint;
 /**
  * Decrement a value of numeric 'pint' type by a value of the same type.
  * @param source The initial value (value that will decrement) of a numeric type
@@ -204,112 +194,112 @@ function plusPInt(source:pint, increment:number, handleOverflowOrThrowError?:tru
  * or 'true'-flag for error throwing if overflow is happen
  * @return The result of decreased initial value by a value of the same type
  */
-function minusPInt(source:pint, decrement:number, handleOverflowOrThrowError?:true | ((source:pint, decreasingBy:number) => pint)):pint;
-function asPInt(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint)):pint;
-function plusPInt4(source:pint4, increment:number, handleOverflowOrThrowError?:true | ((source:pint4, increasingBy:number) => pint4)):pint4;
-function minusPInt4(source:pint4, decrement:number, handleOverflowOrThrowError?:true | ((source:pint4, decreasingBy:number) => pint4)):pint4;
-function asPInt4(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint4)):pint4;
-function plusPInt8(source:pint8, increment:number, handleOverflowOrThrowError?:true | ((source:pint8, increasingBy:number) => pint8)):pint8;
-function minusPInt8(source:pint8, decrement:number, handleOverflowOrThrowError?:true | ((source:pint8, decreasingBy:number) => pint8)):pint8;
-function asPInt8(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint8)):pint8;
-function plusPInt16(source:pint16, increment:number, handleOverflowOrThrowError?:true | ((source:pint16, increasingBy:number) => pint16)):pint16;
-function minusPInt16(source:pint16, decrement:number, handleOverflowOrThrowError?:true | ((source:pint16, decreasingBy:number) => pint16)):pint16;
-function asPInt16(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint16)):pint16;
-function plusPInt32(source:pint32, increment:number, handleOverflowOrThrowError?:true | ((source:pint32, increasingBy:number) => pint32)):pint32;
-function minusPInt32(source:pint32, decrement:number, handleOverflowOrThrowError?:true | ((source:pint32, decreasingBy:number) => pint32)):pint32;
-function asPInt32(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint32)):pint32;
+declare function minusPInt(source:pint, decrement:number, handleOverflowOrThrowError?:true | ((source:pint, decreasingBy:number) => pint)):pint;
+declare function asPInt(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint)):pint;
+declare function plusPInt4(source:pint4, increment:number, handleOverflowOrThrowError?:true | ((source:pint4, increasingBy:number) => pint4)):pint4;
+declare function minusPInt4(source:pint4, decrement:number, handleOverflowOrThrowError?:true | ((source:pint4, decreasingBy:number) => pint4)):pint4;
+declare function asPInt4(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint4)):pint4;
+declare function plusPInt8(source:pint8, increment:number, handleOverflowOrThrowError?:true | ((source:pint8, increasingBy:number) => pint8)):pint8;
+declare function minusPInt8(source:pint8, decrement:number, handleOverflowOrThrowError?:true | ((source:pint8, decreasingBy:number) => pint8)):pint8;
+declare function asPInt8(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint8)):pint8;
+declare function plusPInt16(source:pint16, increment:number, handleOverflowOrThrowError?:true | ((source:pint16, increasingBy:number) => pint16)):pint16;
+declare function minusPInt16(source:pint16, decrement:number, handleOverflowOrThrowError?:true | ((source:pint16, decreasingBy:number) => pint16)):pint16;
+declare function asPInt16(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint16)):pint16;
+declare function plusPInt32(source:pint32, increment:number, handleOverflowOrThrowError?:true | ((source:pint32, increasingBy:number) => pint32)):pint32;
+declare function minusPInt32(source:pint32, decrement:number, handleOverflowOrThrowError?:true | ((source:pint32, decreasingBy:number) => pint32)):pint32;
+declare function asPInt32(source:number, handleOverflowOrThrowError?:true | ((source:number) => pint32)):pint32;
 
-function plusUInt(source:uint, increment:number, handleOverflowOrThrowError?:true | ((source:uint, increasingBy:number) => uint)):uint;
-function minusUInt(source:uint, decrement:number, handleOverflowOrThrowError?:true | ((source:uint, decreasingBy:number) => uint)):uint;
-function asUInt(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint)):uint;
-function plusUInt4(source:uint4, increment:number, handleOverflowOrThrowError?:true | ((source:uint4, increasingBy:number) => uint4)):uint4;
-function minusUInt4(source:uint4, decrement:number, handleOverflowOrThrowError?:true | ((source:uint4, decreasingBy:number) => uint4)):uint4;
-function asUInt4(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint4)):uint4;
-function plusUInt8(source:uint8, increment:number, handleOverflowOrThrowError?:true | ((source:uint8, increasingBy:number) => uint8)):uint8;
-function minusUInt8(source:uint8, decrement:number, handleOverflowOrThrowError?:true | ((source:uint8, decreasingBy:number) => uint8)):uint8;
-function asUInt8(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint8)):uint8;
-function plusUInt16(source:uint16, increment:number, handleOverflowOrThrowError?:true | ((source:uint16, increasingBy:number) => uint16)):uint16;
-function minusUInt16(source:uint16, decrement:number, handleOverflowOrThrowError?:true | ((source:uint16, decreasingBy:number) => uint16)):uint16;
-function asUInt16(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint16)):uint16;
-function plusUInt32(source:uint32, increment:number, handleOverflowOrThrowError?:true | ((source:uint32, increasingBy:number) => uint32)):uint32;
-function minusUInt32(source:uint32, decrement:number, handleOverflowOrThrowError?:true | ((source:uint32, decreasingBy:number) => uint32)):uint32;
-function asUInt32(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint32)):uint32;
-function plusUIntNot0(source:uintMoreZero, increment:number, handleOverflowOrThrowError?:true | ((source:uintMoreZero, increasingBy:number) => uintMoreZero)):uintMoreZero;
-function minusUIntNot0(source:uintMoreZero, decrement:number, handleOverflowOrThrowError?:true | ((source:uintMoreZero, decreasingBy:number) => uintMoreZero)):uintMoreZero;
-function asUIntNot0(source:number, handleOverflowOrThrowError?:true | ((source:number) => uintMoreZero)):uintMoreZero;
+declare function plusUInt(source:uint, increment:number, handleOverflowOrThrowError?:true | ((source:uint, increasingBy:number) => uint)):uint;
+declare function minusUInt(source:uint, decrement:number, handleOverflowOrThrowError?:true | ((source:uint, decreasingBy:number) => uint)):uint;
+declare function asUInt(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint)):uint;
+declare function plusUInt4(source:uint4, increment:number, handleOverflowOrThrowError?:true | ((source:uint4, increasingBy:number) => uint4)):uint4;
+declare function minusUInt4(source:uint4, decrement:number, handleOverflowOrThrowError?:true | ((source:uint4, decreasingBy:number) => uint4)):uint4;
+declare function asUInt4(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint4)):uint4;
+declare function plusUInt8(source:uint8, increment:number, handleOverflowOrThrowError?:true | ((source:uint8, increasingBy:number) => uint8)):uint8;
+declare function minusUInt8(source:uint8, decrement:number, handleOverflowOrThrowError?:true | ((source:uint8, decreasingBy:number) => uint8)):uint8;
+declare function asUInt8(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint8)):uint8;
+declare function plusUInt16(source:uint16, increment:number, handleOverflowOrThrowError?:true | ((source:uint16, increasingBy:number) => uint16)):uint16;
+declare function minusUInt16(source:uint16, decrement:number, handleOverflowOrThrowError?:true | ((source:uint16, decreasingBy:number) => uint16)):uint16;
+declare function asUInt16(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint16)):uint16;
+declare function plusUInt32(source:uint32, increment:number, handleOverflowOrThrowError?:true | ((source:uint32, increasingBy:number) => uint32)):uint32;
+declare function minusUInt32(source:uint32, decrement:number, handleOverflowOrThrowError?:true | ((source:uint32, decreasingBy:number) => uint32)):uint32;
+declare function asUInt32(source:number, handleOverflowOrThrowError?:true | ((source:number) => uint32)):uint32;
+declare function plusUIntNot0(source:uintMoreZero, increment:number, handleOverflowOrThrowError?:true | ((source:uintMoreZero, increasingBy:number) => uintMoreZero)):uintMoreZero;
+declare function minusUIntNot0(source:uintMoreZero, decrement:number, handleOverflowOrThrowError?:true | ((source:uintMoreZero, decreasingBy:number) => uintMoreZero)):uintMoreZero;
+declare function asUIntNot0(source:number, handleOverflowOrThrowError?:true | ((source:number) => uintMoreZero)):uintMoreZero;
 
-function plusInt(source:int, increment:number, handleOverflowOrThrowError?:true | ((source:int, increasingBy:number) => int)):int;
-function minusInt(source:int, decrement:number, handleOverflowOrThrowError?:true | ((source:int, decreasingBy:number) => int)):int;
-function asInt(source:number, handleOverflowOrThrowError?:true | ((source:number) => int)):int;
-function plusInt4(source:int4, increment:number, handleOverflowOrThrowError?:true | ((source:int4, increasingBy:number) => int4)):int4;
-function minusInt4(source:int4, decrement:number, handleOverflowOrThrowError?:true | ((source:int4, decreasingBy:number) => int4)):int4;
-function asInt4(source:number, handleOverflowOrThrowError?:true | ((source:number) => int4)):int4;
-function plusInt8(source:int8, increment:number, handleOverflowOrThrowError?:true | ((source:int8, increasingBy:number) => int8)):int8;
-function minusInt8(source:int8, decrement:number, handleOverflowOrThrowError?:true | ((source:int8, decreasingBy:number) => int8)):int8;
-function asInt8(source:number, handleOverflowOrThrowError?:true | ((source:number) => int8)):int8;
-function plusInt16(source:int16, increment:number, handleOverflowOrThrowError?:true | ((source:int16, increasingBy:number) => int16)):int16;
-function minusInt16(source:int16, decrement:number, handleOverflowOrThrowError?:true | ((source:int16, decreasingBy:number) => int16)):int16;
-function asInt16(source:number, handleOverflowOrThrowError?:true | ((source:number) => int16)):int16;
-function plusInt32(source:int32, increment:number, handleOverflowOrThrowError?:true | ((source:int32, increasingBy:number) => int32)):int32;
-function minusInt32(source:int32, decrement:number, handleOverflowOrThrowError?:true | ((source:int32, decreasingBy:number) => int32)):int32;
-function asInt32(source:number, handleOverflowOrThrowError?:true | ((source:number) => int32)):int32;
+declare function plusInt(source:int, increment:number, handleOverflowOrThrowError?:true | ((source:int, increasingBy:number) => int)):int;
+declare function minusInt(source:int, decrement:number, handleOverflowOrThrowError?:true | ((source:int, decreasingBy:number) => int)):int;
+declare function asInt(source:number, handleOverflowOrThrowError?:true | ((source:number) => int)):int;
+declare function plusInt4(source:int4, increment:number, handleOverflowOrThrowError?:true | ((source:int4, increasingBy:number) => int4)):int4;
+declare function minusInt4(source:int4, decrement:number, handleOverflowOrThrowError?:true | ((source:int4, decreasingBy:number) => int4)):int4;
+declare function asInt4(source:number, handleOverflowOrThrowError?:true | ((source:number) => int4)):int4;
+declare function plusInt8(source:int8, increment:number, handleOverflowOrThrowError?:true | ((source:int8, increasingBy:number) => int8)):int8;
+declare function minusInt8(source:int8, decrement:number, handleOverflowOrThrowError?:true | ((source:int8, decreasingBy:number) => int8)):int8;
+declare function asInt8(source:number, handleOverflowOrThrowError?:true | ((source:number) => int8)):int8;
+declare function plusInt16(source:int16, increment:number, handleOverflowOrThrowError?:true | ((source:int16, increasingBy:number) => int16)):int16;
+declare function minusInt16(source:int16, decrement:number, handleOverflowOrThrowError?:true | ((source:int16, decreasingBy:number) => int16)):int16;
+declare function asInt16(source:number, handleOverflowOrThrowError?:true | ((source:number) => int16)):int16;
+declare function plusInt32(source:int32, increment:number, handleOverflowOrThrowError?:true | ((source:int32, increasingBy:number) => int32)):int32;
+declare function minusInt32(source:int32, decrement:number, handleOverflowOrThrowError?:true | ((source:int32, decreasingBy:number) => int32)):int32;
+declare function asInt32(source:number, handleOverflowOrThrowError?:true | ((source:number) => int32)):int32;
 
-function asGreater0(source:number, handleOverflowOrThrowError?:true | ((source:number) => numberMoreZero)):numberMoreZero;
+declare function asGreater0(source:number, handleOverflowOrThrowError?:true | ((source:number) => numberMoreZero)):numberMoreZero;
 
-function as0orGreater(source:number, handleOverflowOrThrowError?:true | ((source:number) => numberZeroOrMore)):numberZeroOrMore;
+declare function as0orGreater(source:number, handleOverflowOrThrowError?:true | ((source:number) => numberZeroOrMore)):numberZeroOrMore;
 
-function asDegrees180(source:number, handleOverflowOrThrowError?:true | ((source:number) => degrees180)):degrees180;
-function plusDegrees180(source:degrees180, increment:number, handleOverflowOrThrowError?:true | ((source:degrees180, increasingBy:number) => degrees180)):degrees180;
-function minusDegrees180(source:degrees180, decrement:number, handleOverflowOrThrowError?:true | ((source:degrees180, decreasingBy:number) => degrees180)):degrees180;
+declare function asDegrees180(source:number, handleOverflowOrThrowError?:true | ((source:number) => degrees180)):degrees180;
+declare function plusDegrees180(source:degrees180, increment:number, handleOverflowOrThrowError?:true | ((source:degrees180, increasingBy:number) => degrees180)):degrees180;
+declare function minusDegrees180(source:degrees180, decrement:number, handleOverflowOrThrowError?:true | ((source:degrees180, decreasingBy:number) => degrees180)):degrees180;
 
-function asDegrees360(source:number, handleOverflowOrThrowError?:true | ((source:number) => degrees360)):degrees360;
-function plusDegrees360(source:degrees360, increment:number, handleOverflowOrThrowError?:true | ((source:degrees360, increasingBy:number) => degrees360)):degrees360;
-function minusDegrees360(source:degrees360, decrement:number, handleOverflowOrThrowError?:true | ((source:degrees360, decreasingBy:number) => degrees360)):degrees360;
+declare function asDegrees360(source:number, handleOverflowOrThrowError?:true | ((source:number) => degrees360)):degrees360;
+declare function plusDegrees360(source:degrees360, increment:number, handleOverflowOrThrowError?:true | ((source:degrees360, increasingBy:number) => degrees360)):degrees360;
+declare function minusDegrees360(source:degrees360, decrement:number, handleOverflowOrThrowError?:true | ((source:degrees360, decreasingBy:number) => degrees360)):degrees360;
 
-function asDegrees(source:number, handleOverflowOrThrowError?:true | ((source:number) => degrees)):degrees;
-function plusDegrees(source:degrees, increment:number, handleOverflowOrThrowError?:true | ((source:degrees, increasingBy:number) => degrees)):degrees;
-function minusDegrees(source:degrees, decrement:number, handleOverflowOrThrowError?:true | ((source:degrees, decreasingBy:number) => degrees)):degrees;
+declare function asDegrees(source:number, handleOverflowOrThrowError?:true | ((source:number) => degrees)):degrees;
+declare function plusDegrees(source:degrees, increment:number, handleOverflowOrThrowError?:true | ((source:degrees, increasingBy:number) => degrees)):degrees;
+declare function minusDegrees(source:degrees, decrement:number, handleOverflowOrThrowError?:true | ((source:degrees, decreasingBy:number) => degrees)):degrees;
 
-function asRadians(source:number, handleOverflowOrThrowError?:true | ((source:number) => radians)):radians;
-function plusRadians(source:radians, increment:number, handleOverflowOrThrowError?:true | ((source:radians, increasingBy:number) => radians)):radians;
-function minusRadians(source:radians, decrement:number, handleOverflowOrThrowError?:true | ((source:radians, decreasingBy:number) => radians)):radians;
+declare function asRadians(source:number, handleOverflowOrThrowError?:true | ((source:number) => radians)):radians;
+declare function plusRadians(source:radians, increment:number, handleOverflowOrThrowError?:true | ((source:radians, increasingBy:number) => radians)):radians;
+declare function minusRadians(source:radians, decrement:number, handleOverflowOrThrowError?:true | ((source:radians, decreasingBy:number) => radians)):radians;
 
-function asColorRGB(source:number, handleOverflowOrThrowError?:true | ((source:number) => colorRGB)):colorRGB;
-function colorFromARGB(source:colorARGB):colorRGB;
-function colorFromRGBA(source:colorRGBA):colorRGB;
+declare function asColorRGB(source:number, handleOverflowOrThrowError?:true | ((source:number) => colorRGB)):colorRGB;
+declare function colorFromARGB(source:colorARGB):colorRGB;
+declare function colorFromRGBA(source:colorRGBA):colorRGB;
 
-function asColorARGB(source:number, handleOverflowOrThrowError?:true | ((source:number) => colorARGB)):colorARGB;
-function colorToARGB(source:colorRGB, alpha:alpha = 1):colorARGB;
+declare function asColorARGB(source:number, handleOverflowOrThrowError?:true | ((source:number) => colorARGB)):colorARGB;
+declare function colorToARGB(source:colorRGB, alpha?:alpha):colorARGB;
 
-function asColorRGBA(source:number, handleOverflowOrThrowError?:true | ((source:number) => colorRGBA)):colorRGBA;
-function colorToRGBA(source:colorRGB, alpha:alpha = 1):colorRGBA;
+declare function asColorRGBA(source:number, handleOverflowOrThrowError?:true | ((source:number) => colorRGBA)):colorRGBA;
+declare function colorToRGBA(source:colorRGB, alpha?:alpha):colorRGBA;
 
-function asRatio(source:number, handleOverflowOrThrowError?:true | ((source:number) => ratio)):ratio;
-function addRatio(source:ratio, add:ratio):ratio;
-function removeRatio(source:ratio, remove:ratio, handleOverflowOrThrowError?:true | ((source:ratio, remove:ratio) => ratio)):ratio;
-function multiplyRatio(source:ratio, multiplier:number, handleOverflowOrThrowError?:true | ((source:ratio, multiplier:number) => ratio)):ratio;
+declare function asRatio(source:number, handleOverflowOrThrowError?:true | ((source:number) => ratio)):ratio;
+declare function addRatio(source:ratio, add:ratio):ratio;
+declare function removeRatio(source:ratio, remove:ratio, handleOverflowOrThrowError?:true | ((source:ratio, remove:ratio) => ratio)):ratio;
+declare function multiplyRatio(source:ratio, multiplier:number, handleOverflowOrThrowError?:true | ((source:ratio, multiplier:number) => ratio)):ratio;
 
-function asAlpha(source:number, handleOverflowOrThrowError?:true | ((source:number) => alpha)):alpha;
-function addAlpha(source:alpha, add:alpha):alpha;
-function removeAlpha(source:alpha, remove:alpha, handleOverflowOrThrowError?:true | ((source:alpha, remove:alpha) => alpha)):alpha;
-function plusAlpha(source:alpha, increment:alpha, handleOverflowOrThrowError?:true | ((source:alpha, increment:alpha) => alpha)):alpha;
-function minusAlpha(source:alpha, decrement:alpha, handleOverflowOrThrowError?:true | ((source:alpha, decrement:alpha) => alpha)):alpha;
-function multiplyAlpha(source:alpha, multiplier:number, handleOverflowOrThrowError?:true | ((source:alpha, multiplier:number) => alpha)):alpha;
+declare function asAlpha(source:number, handleOverflowOrThrowError?:true | ((source:number) => alpha)):alpha;
+declare function addAlpha(source:alpha, add:alpha):alpha;
+declare function removeAlpha(source:alpha, remove:alpha, handleOverflowOrThrowError?:true | ((source:alpha, remove:alpha) => alpha)):alpha;
+declare function plusAlpha(source:alpha, increment:alpha, handleOverflowOrThrowError?:true | ((source:alpha, increment:alpha) => alpha)):alpha;
+declare function minusAlpha(source:alpha, decrement:alpha, handleOverflowOrThrowError?:true | ((source:alpha, decrement:alpha) => alpha)):alpha;
+declare function multiplyAlpha(source:alpha, multiplier:number, handleOverflowOrThrowError?:true | ((source:alpha, multiplier:number) => alpha)):alpha;
 
-function asPercent(source:number, handleOverflowOrThrowError?:true | ((source:number) => percent)):percent;
-function addPercent(source:percent, add:percent):percent;
-function removePercent(source:percent, remove:percent, handleOverflowOrThrowError?:true | ((source:percent, remove:percent) => percent)):percent;
-function plusPercent(source:percent, increment:percent, handleOverflowOrThrowError?:true | ((source:percent, increment:percent) => percent)):percent;
-function minusPercent(source:percent, decrement:percent, handleOverflowOrThrowError?:true | ((source:percent, decrement:percent) => percent)):percent;
-function multiplyPercent(source:percent, multiplier:number, handleOverflowOrThrowError?:true | ((source:percent, multiplier:number) => percent)):percent;
-function roundPercent(source:percent, floorRound?:true):percent;
+declare function asPercent(source:number, handleOverflowOrThrowError?:true | ((source:number) => percent)):percent;
+declare function addPercent(source:percent, add:percent):percent;
+declare function removePercent(source:percent, remove:percent, handleOverflowOrThrowError?:true | ((source:percent, remove:percent) => percent)):percent;
+declare function plusPercent(source:percent, increment:percent, handleOverflowOrThrowError?:true | ((source:percent, increment:percent) => percent)):percent;
+declare function minusPercent(source:percent, decrement:percent, handleOverflowOrThrowError?:true | ((source:percent, decrement:percent) => percent)):percent;
+declare function multiplyPercent(source:percent, multiplier:number, handleOverflowOrThrowError?:true | ((source:percent, multiplier:number) => percent)):percent;
+declare function roundPercent(source:percent, floorRound?:true):percent;
 
-function asAlpha100(source:number, handleOverflowOrThrowError?:true | ((source:number) => alpha100)):alpha100;
-function addAlpha100(source:alpha100, add:alpha100):alpha100;
-function removeAlpha100(source:alpha100, remove:alpha100, handleOverflowOrThrowError?:true | ((source:alpha100, remove:alpha100) => alpha100)):alpha100;
-function plusAlpha100(source:alpha100, increment:alpha100, handleOverflowOrThrowError?:true | ((source:alpha100, increment:alpha100) => alpha100)):alpha100;
-function minusAlpha100(source:alpha100, decrement:alpha100, handleOverflowOrThrowError?:true | ((source:alpha100, decrement:alpha100) => alpha100)):alpha100;
-function multiplyAlpha100(source:alpha100, multiplier:number, handleOverflowOrThrowError?:true | ((source:alpha100, multiplier:number) => alpha100)):alpha100;
+declare function asAlpha100(source:number, handleOverflowOrThrowError?:true | ((source:number) => alpha100)):alpha100;
+declare function addAlpha100(source:alpha100, add:alpha100):alpha100;
+declare function removeAlpha100(source:alpha100, remove:alpha100, handleOverflowOrThrowError?:true | ((source:alpha100, remove:alpha100) => alpha100)):alpha100;
+declare function plusAlpha100(source:alpha100, increment:alpha100, handleOverflowOrThrowError?:true | ((source:alpha100, increment:alpha100) => alpha100)):alpha100;
+declare function minusAlpha100(source:alpha100, decrement:alpha100, handleOverflowOrThrowError?:true | ((source:alpha100, decrement:alpha100) => alpha100)):alpha100;
+declare function multiplyAlpha100(source:alpha100, multiplier:number, handleOverflowOrThrowError?:true | ((source:alpha100, multiplier:number) => alpha100)):alpha100;
 
 // ] <--- BASIC TYPES & UTILS ----
 
@@ -341,11 +331,11 @@ type Null = 			null | undefined;
 type NotNull<T> = 		T extends Null ? never : T;
 /** A type for values that can be not defined or null (alise for _T | null | undefined_) */
 type OrNull<T> = 		T | Null;
-/** Values that can be excluded statically; TypeScript represents NaN and infinities as `number`. */
-type Empty = 			Null;
-/** Excludes values that TypeScript can represent distinctly as not defined. */
+/** Values treated as empty by utility type guards. */
+type Empty = 			null | undefined | 0 | '';
+/** Excludes the members of `Empty` from a union. */
 type NotEmpty<T> = 		T extends Empty ? never : T;
-/** A type that can be not defined; runtime helpers also check NaN and infinity where needed. */
+/** A value of type `T` or one of the values in `Empty`. */
 type OrEmpty<T> = 		T | Empty;
 
 type ExtArray<T> = 		Array<T> & { first:() => T | undefined; last:() => T | undefined };
@@ -383,30 +373,30 @@ type DefineRequire<T> = 		{ [P in keyof T]:T[P] | undefined; };
 
 type Constructable<TClass> = 	new (...args:void[]) => TClass;
 
-type ConstructableWithArgs<TClass, TArgs> = new (...args:TArgs) => TClass;
+type ConstructableWithArgs<TClass, TArgs extends unknown[]> = new (...args:TArgs) => TClass;
 
-type OmitProps<T, K extends keyof T> = Pick<T, DiffOfProps<keyof T, K>>;
+type OmitProps<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>>;
 
 type FuncArgsTypes<F> = 		F extends (...args:infer A) => any ? A : never;//eslint-disable-line  @typescript-eslint/no-explicit-any
 
 type FuncReturnType<F> = 		F extends (...args:any) => infer R ? R : never;//eslint-disable-line  @typescript-eslint/no-explicit-any
 
-function asDefault<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T>;
-function isDefined<T>(object:T|Empty):object is NotEmpty<T>;
-function isDefinedAs<T>(object:NotEmpty<T>|Empty):object is NotEmpty<T>;
-function notDefined<T>(object:T|Empty):object is never;
+declare function asDefault<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T>;
+declare function isDefined<T>(object:T|Empty):object is NotEmpty<T>;
+declare function isDefinedAs<T>(object:NotEmpty<T>|Empty):object is NotEmpty<T>;
+declare function notDefined<T>(object:T|Empty):object is never;
 
-function isAFunction<T extends AnyFunction = AnyFunction>(func:unknown):func is T;
-function notAFunction(func:unknown):boolean;
+declare function isAFunction<T extends AnyFunction = AnyFunction>(func:unknown):func is T;
+declare function notAFunction(func:unknown):boolean;
 
-function isArray<T>(arg:T|Array<T>|Empty):arg is Array<T>;
-function extArray<T>(source:T|Array<T>, ...sourceElements:Array<T>):ExtArray<T>;
+declare function isArray<T>(arg:T|Array<T>|Empty):arg is Array<T>;
+declare function extArray<T>(source:T|Array<T>, ...sourceElements:Array<T>):ExtArray<T>;
 
-function isExist<T>(source:Array<T>, value:T):boolean;
-function isExist<K>(source:Map<K, Something>, value:K):boolean;
+declare function isExist<T>(source:Array<T>, value:T):boolean;
+declare function isExist<K>(source:Map<K, Something>, value:K):boolean;
 
-function notExist<T>(source:Array<T>, value:T):boolean;
-function notExist<K>(source:Map<K, Something>, value:K):boolean;
+declare function notExist<T>(source:Array<T>, value:T):boolean;
+declare function notExist<K>(source:Map<K, Something>, value:K):boolean;
 
 // ] <--- NARROW & SERVICE TYPES ----
 

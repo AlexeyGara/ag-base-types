@@ -1,4 +1,4 @@
-// Packs the library (prepack runs the build) and checks its CJS, ESM, and TypeScript entry points.
+// Packs the library and checks its CJS and ESM entry points and TypeScript declarations.
 // Uses a temporary npm cache and consumer install tree, then removes both.
 // Run with `pnpm smoke` or as part of `pnpm verify`.
 
@@ -46,7 +46,6 @@ try {
 		compiler,
 		'--noEmit',
 		'--strict',
-		'--skipLibCheck',
 		'--target',
 		'ES2020',
 		'--module',
@@ -60,7 +59,6 @@ try {
 		compiler,
 		'--noEmit',
 		'--strict',
-		'--skipLibCheck',
 		'--target',
 		'ES2020',
 		'--module',
