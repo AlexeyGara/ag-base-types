@@ -15,12 +15,16 @@
     "init-utils.ts"
   ],
   "scripts": {
-    "type-check": "tsc -p tsconfig.json --noEmit",
+    "type-check": "tsc -p tsconfig.json --noEmit && pnpm type-check:declarations",
+    "type-check:declarations": "tsc -p tsconfig.declarations.json",
     "type-check:watch": "npm run type-check -- --watch",
     "lint": "eslint ./",
     "lint:fix": "eslint ./ --fix",
     "test": "jest",
     "test:coverage": "jest --coverage && open coverage/lcov-report/index.html",
+    "pretest": "pnpm type-check:declarations",
+    "pretest:coverage": "pnpm type-check:declarations",
+    "prebuild": "pnpm type-check:declarations",
     "deploy": "node deploy.cjs"
   },
   "keywords": [],
