@@ -29,7 +29,7 @@ export function init_utils(target:Global):void {
 function asDefault_Impl<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T> {
 
 	if(object !== object || object === null || object === undefined || object === 0 || object === '' ||
-	   Number.isFinite(object)) {
+	   (typeof object === "number" && !Number.isFinite(object))) {
 		return defaultValue as NotEmpty<T>;
 	}
 
