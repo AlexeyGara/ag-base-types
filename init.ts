@@ -16,7 +16,7 @@ import { init_ratio }   from "./init-ratio";
 import { init_utils }   from "./init-utils";
 import { init_angle }   from "./init_angle";
 
-export default function init(global:object):void {
+export function init(global:object):void {
 
 	const target:Global = global as Global;
 
@@ -27,3 +27,5 @@ export default function init(global:object):void {
 	init_ratio(target);
 	init_utils(target);
 }
+
+export default init;

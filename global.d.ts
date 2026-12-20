@@ -333,9 +333,9 @@ type NotNull<T> = 		T extends Null ? never : T;
 type OrNull<T> = 		T | Null;
 /** Values treated as empty by utility type guards. */
 type Empty = 			null | undefined | 0 | '';
-/** Excludes values that TypeScript can represent distinctly as not defined. */
+/** Excludes the members of `Empty` from a union. */
 type NotEmpty<T> = 		T extends Empty ? never : T;
-/** A type representing a values that can be not defined or can be a 'Not-A-Number' (alias for _T | NaN | null | undefined_) */
+/** A value of type `T` or one of the values in `Empty`. */
 type OrEmpty<T> = 		T | Empty;
 
 type ExtArray<T> = 		Array<T> & { first:() => T | undefined; last:() => T | undefined };

@@ -12,6 +12,12 @@
 import agConfig from '@alexey-gara/ag-eslint-ts';
 
 export default [
+	{
+		ignores: [
+			'types/**',
+			'test/smoke/fixtures/**'
+		]
+	},
 	...agConfig,
 	{
 		rules: {
