@@ -11,31 +11,24 @@
  * Author: alexeygara
  */
 
-type InitUtilities = (target:Global) => void;
-
-let initUtilities:InitUtilities | undefined;
-
 beforeAll(() => {
-	const globalWithNotAFunction = globalThis as typeof globalThis & {
-		notAFunction:(func:unknown) => boolean;
-	};
-	globalWithNotAFunction.notAFunction = (func:unknown):boolean => typeof func !== 'function';
-
 	Object.defineProperty(Array, 'isArray', {
-		value: undefined,
+		value: void 0,
 		writable: true,
 		configurable: true,
 	});
 	Reflect.deleteProperty(Array.prototype, 'last');
+	// eslint-disable-next-line no-extend-native -- Simulate an existing first() method in Jest.
 	Object.defineProperty(Array.prototype, 'first', {
 		value: ():string => 'existing first method',
 		writable: true,
 		configurable: true,
 	});
 
-	jest.isolateModules(() => {
-		initUtilities = jest.requireActual<{ init_utils:InitUtilities }>('../init-utils').init_utils;
-	});
+	const { init_utils: initUtilities } = jest.requireActual<{ init_utils:(target:Global) => void }>('../init-utils');
+	expect(Array.isArray).toBeUndefined();
+	expect('last' in Array.prototype).toBe(false);
+	initUtilities(globalThis as unknown as Global);
 
 	// The first load installs the missing Array.isArray fallback and last(),
 	// while preserving an existing function-valued first().
@@ -43,19 +36,12 @@ beforeAll(() => {
 	expect(Array.isArray({})).toBe(false);
 	expect(([1, 2] as ExtArray<number>).last()).toBe(2);
 
-	// Reload with a present but non-function first() to exercise that branch.
+	// eslint-disable-next-line no-extend-native -- Exercise the fallback for an existing non-function first property.
 	Object.defineProperty(Array.prototype, 'first', {
-		value: undefined,
+		value: void 0,
 		writable: true,
 		configurable: true,
 	});
-	jest.isolateModules(() => {
-		initUtilities = jest.requireActual<{ init_utils:InitUtilities }>('../init-utils').init_utils;
-	});
-
-	if(!initUtilities) {
-		throw new Error('The utilities module did not load.');
-	}
 	initUtilities(globalThis as unknown as Global);
 });
 
@@ -65,7 +51,7 @@ describe('General utility functions', () => {
 
 		it('returns the fallback for null, undefined, and non-finite numbers', () => {
 			expect(asDefault<number>(null, 7)).toBe(7);
-			expect(asDefault<number>(undefined, 7)).toBe(7);
+			expect(asDefault<number>(void 0, 7)).toBe(7);
 			expect(asDefault<number>(Number.NaN, 7)).toBe(7);
 			expect(asDefault<number>(Number.POSITIVE_INFINITY, 7)).toBe(7);
 			expect(asDefault<number>(Number.NEGATIVE_INFINITY, 7)).toBe(7);
@@ -82,20 +68,31 @@ describe('General utility functions', () => {
 		it('recognizes defined values and rejects null, undefined, and NaN', () => {
 			expect(isDefined('value')).toBe(true);
 			expect(isDefined(null)).toBe(false);
-			expect(isDefined(undefined)).toBe(false);
+			expect(isDefined(void 0)).toBe(false);
 			expect(isDefined(Number.NaN)).toBe(false);
 
 			expect(isDefinedAs('value')).toBe(true);
 			expect(isDefinedAs(null)).toBe(false);
-			expect(isDefinedAs(undefined)).toBe(false);
+			expect(isDefinedAs(void 0)).toBe(false);
 			expect(isDefinedAs(Number.NaN)).toBe(false);
 		});
 
 		it('recognizes undefined values and rejects ordinary defined values', () => {
 			expect(notDefined(Number.NaN)).toBe(true);
 			expect(notDefined(null)).toBe(true);
-			expect(notDefined(undefined)).toBe(true);
+			expect(notDefined(void 0)).toBe(true);
 			expect(notDefined('value')).toBe(false);
+		});
+
+		it('keeps false and zero bigint as defined values', () => {
+			expect(asDefault<boolean>(false, true)).toBe(false);
+			expect(asDefault<bigint>(0n, 1n)).toBe(0n);
+			expect(isDefined(false)).toBe(true);
+			expect(isDefined(0n)).toBe(true);
+			expect(isDefinedAs(false)).toBe(true);
+			expect(isDefinedAs(0n)).toBe(true);
+			expect(notDefined(false)).toBe(false);
+			expect(notDefined(0n)).toBe(false);
 		});
 	});
 
@@ -104,7 +101,7 @@ describe('General utility functions', () => {
 		it('distinguishes functions from non-functions', () => {
 			const func = ():number => 1;
 			expect(isAFunction(func)).toBe(true);
-			expect(isAFunction(undefined)).toBe(false);
+			expect(isAFunction(void 0)).toBe(false);
 			expect(notAFunction(func)).toBe(false);
 			expect(notAFunction(null)).toBe(true);
 		});
@@ -150,20 +147,32 @@ describe('General utility functions', () => {
 			expect(notExist(valueMap, 3)).toBe(true);
 		});
 
+		it('finds falsy values in arrays and Map keys', () => {
+			const falsyValues = [false, 0, 0n, ''];
+			const keyedValues = new Map(falsyValues.map((key) => [key, 'present'] as const));
+
+			for(const key of falsyValues) {
+				expect(isExist(falsyValues, key)).toBe(true);
+				expect(isExist(keyedValues, key)).toBe(true);
+				expect(notExist(falsyValues, key)).toBe(false);
+				expect(notExist(keyedValues, key)).toBe(false);
+			}
+		});
+
 		it('handles missing sources, non-object sources, and empty search values', () => {
 			expect(isExist(null as unknown as Array<number>, 1)).toBe(false);
-			expect(isExist(undefined as unknown as Array<number>, 1)).toBe(false);
+			expect(isExist(void 0 as unknown as Array<number>, 1)).toBe(false);
 			expect(isExist(5 as unknown as Array<number>, 1)).toBe(false);
 			expect(isExist(values, Number.NaN)).toBe(false);
 			expect(isExist(values, null as unknown as number)).toBe(false);
-			expect(isExist(values, undefined as unknown as number)).toBe(false);
+			expect(isExist(values, void 0 as unknown as number)).toBe(false);
 
 			expect(notExist(null as unknown as Array<number>, 1)).toBe(true);
-			expect(notExist(undefined as unknown as Array<number>, 1)).toBe(true);
+			expect(notExist(void 0 as unknown as Array<number>, 1)).toBe(true);
 			expect(notExist(5 as unknown as Array<number>, 1)).toBe(true);
 			expect(notExist(values, Number.NaN)).toBe(true);
 			expect(notExist(values, null as unknown as number)).toBe(true);
-			expect(notExist(values, undefined as unknown as number)).toBe(true);
+			expect(notExist(values, void 0 as unknown as number)).toBe(true);
 		});
 	});
 });

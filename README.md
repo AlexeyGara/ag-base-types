@@ -2,7 +2,7 @@
 
 Reusable TypeScript base types and runtime helpers for bounded integers, numeric values, angles, colors, ratios, percentages, and common value checks.
 
-The package has CommonJS and ESM runtime entry points. TypeScript consumers get the ambient value types and helper signatures when they import the package.
+The package supports CommonJS and ESM. Its declarations make the types and utility signatures available throughout a TypeScript project. The runtime can install the utilities on a separate object or on `globalThis`.
 
 ## Install
 
@@ -18,62 +18,69 @@ pnpm add @alexey-gara/ag-base-types
 
 The package requires Node.js 18 or newer. It has no runtime dependencies.
 
-## Initialize the helpers
+## Choose how to load the helpers
 
-Importing the package does not modify global state. Call the initializer once with the object that should receive the helper functions. Passing `globalThis` installs them as globals; passing an object creates a separate helper API.
+Use the main entry point to control where and when the helpers are installed. Use `/register` to install them globally as soon as the import runs.
 
-### ESM JavaScript or TypeScript
-
-```ts
-import initBaseTypes from '@alexey-gara/ag-base-types';
-
-initBaseTypes(globalThis);
-
-const byte = asUInt8(300); // 255
-const normalizedAngle = asDegrees360(-90); // 270
-```
-
-ESM also exposes a named `init` export:
+### ESM initializer
 
 ```ts
-import { init } from '@alexey-gara/ag-base-types';
+import init from '@alexey-gara/ag-base-types';
 
-init(globalThis);
+const helpers = init({});
+const byte = helpers.asUInt8(300); // 255
+const angle = helpers.asDegrees360(-90); // 270
 ```
 
-### CommonJS JavaScript
+ESM also exposes the named export `import { init } from '@alexey-gara/ag-base-types'`.
+
+### CommonJS initializer
 
 ```js
-const initBaseTypes = require('@alexey-gara/ag-base-types');
+const init = require('@alexey-gara/ag-base-types');
 
-initBaseTypes(globalThis);
-
-console.log(asUInt8(300)); // 255
+const helpers = init({});
+console.log(helpers.asUInt8(300)); // 255
 ```
 
-### TypeScript CommonJS
-
-For a `.cts` file or a CommonJS TypeScript project, use TypeScript's `import = require` form:
+In a TypeScript CommonJS project or a `.cts` file, use `import = require`.
 
 ```ts
-import initBaseTypes = require('@alexey-gara/ag-base-types');
+import init = require('@alexey-gara/ag-base-types');
 
-initBaseTypes(globalThis);
-const byte: uint8 = asUInt8(200);
-```
-
-The declarations support both NodeNext ESM and CommonJS resolution. The package also provides a top-level `types` fallback for TypeScript projects using classic Node module resolution.
-
-### A separate API object
-
-```ts
-import initBaseTypes from '@alexey-gara/ag-base-types';
-
-const helpers = {} as Global;
-initBaseTypes(helpers);
-
+const helpers = init({ name: 'my-app' });
 const byte: uint8 = helpers.asUInt8(200);
 ```
+
+The initializer returns the same object with the helpers attached. When initialized, the library also installs missing `first()` and `last()` methods on `Array.prototype` for `extArray`.
+
+### Global runtime functions
+
+Put the registration import in the application entry point before any code that calls the globals.
+
+```ts
+import '@alexey-gara/ag-base-types/register';
+
+const percent: percent = asPercent(42.5);
+```
+
+In an ESM JavaScript file use the same import. In CommonJS JavaScript use `require('@alexey-gara/ag-base-types/register')`. If you need to choose when to register, load the main entry point and call `init(globalThis)` instead.
+
+### Global TypeScript declarations only
+
+Importing either entry point exposes the ambient declarations to the entire TypeScript project. To load declarations without running JavaScript, add the package in the consuming project's `tsconfig.json`.
+
+```json
+{
+  "compilerOptions": {
+    "types": ["@alexey-gara/ag-base-types"]
+  }
+}
+```
+
+Keep any other entries you already have in `types`, such as `node`. This form lets you use types like `uint8` or `PlainObject` immediately. Calls such as `asUInt8(200)` also require runtime registration.
+
+The package provides separate declarations for NodeNext ESM and CommonJS and a fallback for classic Node resolution. The consuming project keeps its own TypeScript and ESLint settings.
 
 ## What the library provides
 
@@ -82,7 +89,9 @@ const byte: uint8 = helpers.asUInt8(200);
 - Optional overflow or invalid-input callbacks, or a `true` argument to throw an error.
 - Shared utility helpers for defined values, functions, arrays, and defaults.
 
-The exact set of exported aliases and helper signatures is documented in [`global.d.ts`](./global.d.ts).
+See the [generated API reference](https://alexeygara.github.io/ag-base-types/) for the latest stable release or [`global.d.ts`](./global.d.ts) for the current source.
+
+`Something` accepts strings, booleans, numbers, and objects. `Defined` also accepts symbols and bigints. Both exclude null and undefined. `EmptyObject` is an object without property values. `PlainObject` accepts string-keyed records of JSON-shaped values, including nested records and arrays.
 
 ### About the numeric aliases
 
@@ -92,29 +101,9 @@ The runtime helpers accept JavaScript numbers, including fractional values where
 
 `Empty` includes `null`, `undefined`, `0`, and `''`. `asDefault` returns the fallback for these values, `NaN`, and both infinities.
 
-## Use as a dependency in another TypeScript project
-
-Add the package to the consuming project's runtime dependencies, then import it from an application entry point and initialize it:
-
-```bash
-pnpm add @alexey-gara/ag-base-types
-```
-
-```ts
-import initBaseTypes from '@alexey-gara/ag-base-types';
-
-initBaseTypes(globalThis);
-
-const percent: percent = asPercent(42.5);
-```
-
-The package's declarations bring in `global.d.ts` through a declaration reference, so the aliases and helper signatures are available to TypeScript after the package is imported. The consuming project does not need to copy the declarations or extend this package's `tsconfig.json`.
-
 ## Development
 
-This repository's TypeScript configuration extends `@alexey-gara/ag-eslint-ts/tsconfig.json`. Build configurations extend the repository configuration, so the shared TypeScript rules remain in force for both module builds.
-
-ESLint runs the dependency's flat configuration from `eslint.config.mjs`; the lint script explicitly enables flat-config mode for the pinned ESLint 8 CLI. The legacy `.eslintrc.cjs` is retained only for editor integrations that still require it.
+This repository builds with TypeScript 5.9 and extends `@alexey-gara/ag-eslint-ts/tsconfig.v5.json`. Both build configurations inherit these rules. ESLint uses the dependency's flat configuration with this repository's formatting preference.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -123,24 +112,24 @@ pnpm lint
 pnpm test:coverage
 pnpm build
 pnpm smoke
+pnpm run docs
 pnpm verify
 ```
 
-`pnpm verify` checks TypeScript, applies the shared ESLint rules, runs Jest with 100% statement/branch/function/line coverage thresholds, builds both module formats, packs the npm artifact, and exercises CommonJS, ESM, TypeScript CommonJS, TypeScript ESM, and classic TypeScript module resolution.
+`pnpm verify` checks TypeScript, runs ESLint and Jest with 100% coverage thresholds, builds both module formats, and tests the actual npm tarball. Smoke checks call every declared global utility and compile references to every global type. TypeDoc builds the HTML API reference from `global.d.ts` into `build/docs` and fails the check if a declaration lacks documentation.
 
 `pnpm type-check:declarations` checks `global.d.ts` with `skipLibCheck: false`. The test and build commands run this check, and the smoke checks validate the packed declarations as a consumer would.
 
 ## Releases and npm publishing
 
-The `verify` GitHub Actions workflow runs for pushes to `main` and `develop`, pull requests, and reusable `workflow_call`s. The `publish npm package` workflow runs after a GitHub Release is published, calls `verify`, builds the package, and publishes it using GitHub OIDC. npm generates provenance when the source repository is public; this GitHub repository is currently private, so npm will omit provenance until the repository is made public.
+`verify` runs on pushes to `main` and `develop`, on pull requests, and when called by another workflow. After a release is published, `publish.yml` verifies that the tag matches `v<version>` from `package.json` and that the tagged commit is on `main`. It publishes stable releases to npm under `latest` and prereleases under `next`. Stable releases also deploy the generated API reference to GitHub Pages.
 
-If the package is not yet present on npm, publish its initial version once from a trusted local session. Then configure npm Trusted Publishing for `@alexey-gara/ag-base-types` with:
+Before the first release, configure these services:
 
-- GitHub owner/repository: `AlexeyGara/ag-base-types`
-- Workflow file: `publish.yml`
-- Environment: none
+1. In GitHub, set **Settings → Pages → Source** to **GitHub Actions**. The `github-pages` environment must allow the release tag. The site serves the generated documentation.
+2. If the npm package does not exist yet, add the Actions secret `NPM_BOOTSTRAP_TOKEN` with a granular npm token authorized to publish in the `@alexey-gara` scope. Once the first version is published, add a Trusted Publisher for `AlexeyGara/ag-base-types`, workflow `publish.yml`, with no environment. Remove the bootstrap secret after setup so subsequent releases use OIDC.
 
-Create a GitHub Release whose tag matches the package version in `package.json`. The workflow publishes that version to npm; increment the package version before creating each later release. Complete the first OIDC publish soon after configuring the trusted publisher because npm expires an unvalidated publisher configuration after two days.
+Open the release PR from `develop` into `main` and wait for `verify`. After the release PR merges, create and publish a GitHub Release on that commit. For the first release use `v1.0.0`. Bump the package version before each later release.
 
 ## License
 

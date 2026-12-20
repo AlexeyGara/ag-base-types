@@ -1,4 +1,4 @@
-name: publish npm package
+name: publish release
 
 on:
   release:
@@ -28,7 +28,32 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
-      - run: npm install --global npm@latest
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@11
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: npm publish --access public --ignore-scripts
+      - name: Publish to npm
+        run: npm publish --access public --ignore-scripts --tag "$NPM_DIST_TAG"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
+          NPM_DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+
+  deploy-docs:
+    name: Deploy API documentation to GitHub Pages
+    if: '!github.event.release.prerelease'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: api-docs-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy documentation
+        id: deployment
+        uses: actions/deploy-pages@v4

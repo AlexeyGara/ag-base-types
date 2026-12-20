@@ -24,11 +24,13 @@ export function init_utils(target:Global):void {
 
 	target.isExist = isExist_Impl;
 	target.notExist = notExist_Impl;
+
+	installArrayHelpers();
 }
 
 function asDefault_Impl<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T> {
 
-	if(object !== object || object === null || object === undefined || object === 0 || object === '' ||
+	if(notDefined_Impl(object) ||
 	   (typeof object === "number" && !Number.isFinite(object))) {
 		return defaultValue as NotEmpty<T>;
 	}
@@ -38,17 +40,17 @@ function asDefault_Impl<T>(object:T|Empty, defaultValue:NotEmpty<T>):NotEmpty<T>
 
 function isDefined_Impl<T>(object:T|Empty):object is NotEmpty<T> {
 
-	return object !== null && object !== undefined && object !== 0 && object !== '' && object === object;
+	return !notDefined_Impl(object);
 }
 
 function isDefinedAs_Impl<T>(object:NotEmpty<T>|Empty):object is NotEmpty<T> {
 
-	return object !== null && object !== undefined && object !== 0 && object !== '' && object === object;
+	return !notDefined_Impl(object);
 }
 
-function notDefined_Impl<T>(object:T|Empty):object is never {
+function notDefined_Impl(object:unknown):boolean {
 
-	return object !== object || object === null || object === undefined || object === 0 || object === '';
+	return object !== object || object === null || typeof object === 'undefined' || object === 0 || object === '';
 }
 
 function isAFunction_Impl<T extends AnyFunction = AnyFunction>(func:unknown):func is T {
@@ -78,26 +80,28 @@ function extArray_Impl<T>(source:T|Array<T>, ...sourceElements:Array<T>):ExtArra
 	return [source, ...sourceElements] as ExtArray<T>;
 }
 
-if(typeof Array.isArray !== "function") {
-	Array.isArray = isArray_Impl;
-}
+function installArrayHelpers():void {
+	if(typeof Array.isArray !== "function") {
+		Array.isArray = isArray_Impl;
+	}
 
-if(!('last' in Array.prototype) || notAFunction(Array.prototype.last)) {
-	// eslint-disable-next-line no-extend-native
-	Object.defineProperty(Array.prototype, "last", {
-		value: function () {
-			return this.length > 0 ? this[this.length - 1] : undefined;
-		}
-	});
-}
+	if(!('last' in Array.prototype) || notAFunction_Impl(Array.prototype.last)) {
+		// eslint-disable-next-line no-extend-native
+		Object.defineProperty(Array.prototype, "last", {
+			value: function () {
+				return this.length > 0 ? this[this.length - 1] : void 0;
+			}
+		});
+	}
 
-if(!('first' in Array.prototype) || notAFunction(Array.prototype.first)) {
-	// eslint-disable-next-line no-extend-native
-	Object.defineProperty(Array.prototype, "first", {
-		value: function () {
-			return this.length > 0 ? this[0] : undefined;
-		}
-	});
+	if(!('first' in Array.prototype) || notAFunction_Impl(Array.prototype.first)) {
+		// eslint-disable-next-line no-extend-native
+		Object.defineProperty(Array.prototype, "first", {
+			value: function () {
+				return this.length > 0 ? this[0] : void 0;
+			}
+		});
+	}
 }
 
 function isExist_Impl<T>(source:Array<T>, value:T):boolean
@@ -105,7 +109,7 @@ function isExist_Impl<K>(source:Map<K, Something>, key:K):boolean
 function isExist_Impl<T>(source:OrNull<Array<T>|Map<T, Something>>, valueOrKey:T):boolean {
 
 	if(!source || typeof source !== "object" ||
-	   /* notDefined(value) */(valueOrKey !== valueOrKey || valueOrKey === null || valueOrKey === undefined)) {
+	   valueOrKey !== valueOrKey || valueOrKey === null || typeof valueOrKey === 'undefined') {
 		return false;
 	}
 
@@ -121,7 +125,7 @@ function notExist_Impl<K>(source:Map<K, Something>, key:K):boolean
 function notExist_Impl<T>(source:OrNull<Array<T>|Map<T, Something>>, valueOrKey:T):boolean {
 
 	if(!source || typeof source !== "object" ||
-	   /* notDefined(value) */(valueOrKey !== valueOrKey || valueOrKey === null || valueOrKey === undefined)) {
+	   valueOrKey !== valueOrKey || valueOrKey === null || typeof valueOrKey === 'undefined') {
 		return true;
 	}
 

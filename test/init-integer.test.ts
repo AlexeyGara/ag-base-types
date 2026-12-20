@@ -1,3 +1,6 @@
+// Tests bounded integer conversions and arithmetic, including overflow callbacks.
+// Initializes the global helpers. Run with `pnpm test test/init-integer.test.ts`.
+
 /*
  * Copyright © 2026 Alexey Gara (www.github.com/AlexeyGara)
  * Licensed under the MIT License.
@@ -142,9 +145,9 @@ describe('Integer types', () => {
 				{ value, operand: Number.NEGATIVE_INFINITY, handlerOrThrow: overflowHandler, shouldHandled: true },
 				{
 					value, operand: 0 - value, handlerOrThrow: overflowHandler,
-					resultOrError:  lowerLimit > 0 ? undefined :
+					resultOrError:  lowerLimit > 0 ? void 0 :
 									Math.max(lowerLimit, Math.min(upperLimit, 0)) as T,
-					shouldHandled:  lowerLimit > 0 ? true : undefined
+					shouldHandled:  lowerLimit > 0 ? true : void 0
 				},
 
 				{
@@ -761,9 +764,9 @@ describe('Integer types', () => {
 				{ value, operand: Number.NEGATIVE_INFINITY, handlerOrThrow: overflowHandler, shouldHandled: true },
 				{
 					value, operand: 0 - value, handlerOrThrow: overflowHandler,
-					resultOrError:  upperLimit < value * 2 || lowerLimit > value * 2 ? undefined :
+					resultOrError:  upperLimit < value * 2 || lowerLimit > value * 2 ? void 0 :
 									Math.max(lowerLimit, Math.min(upperLimit, value * 2)) as T,
-					shouldHandled:  upperLimit < value * 2 || lowerLimit > value * 2 ? true : undefined
+					shouldHandled:  upperLimit < value * 2 || lowerLimit > value * 2 ? true : void 0
 				},
 
 				{
@@ -1319,8 +1322,8 @@ describe('Integer types', () => {
 
 				{
 					value:         0, handlerOrThrow: overflowHandler as unknown as OverflowMockMethod<T>,
-					shouldHandled: lowerLimit > 0 || upperLimit < 0 ? true : undefined,
-					resultOrError: lowerLimit > 0 || upperLimit < 0 ? undefined :
+					shouldHandled: lowerLimit > 0 || upperLimit < 0 ? true : void 0,
+					resultOrError: lowerLimit > 0 || upperLimit < 0 ? void 0 :
 								   Math.max(lowerLimit, Math.min(upperLimit, 0)) as T
 				},
 				{
@@ -1344,8 +1347,8 @@ describe('Integer types', () => {
 				},
 				{
 					value:         0 - value, handlerOrThrow: overflowHandler as unknown as OverflowMockMethod<T>,
-					shouldHandled: lowerLimit > 0 - value || upperLimit < 0 - value ? true : undefined,
-					resultOrError: lowerLimit > 0 - value || upperLimit < 0 - value ? undefined :
+					shouldHandled: lowerLimit > 0 - value || upperLimit < 0 - value ? true : void 0,
+					resultOrError: lowerLimit > 0 - value || upperLimit < 0 - value ? void 0 :
 								   Math.max(lowerLimit, Math.min(upperLimit, 0 - value)) as T
 				}
 			];

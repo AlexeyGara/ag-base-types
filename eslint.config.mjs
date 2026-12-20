@@ -1,3 +1,6 @@
+// Loads the shared flat ESLint rules for this package.
+// Run with `pnpm lint` or `pnpm lint:fix`.
+
 /*
  * Copyright © 2026 Alexey Gara (www.github.com/AlexeyGara)
  * Licensed under the MIT License.
@@ -15,13 +18,16 @@ export default [
 	{
 		ignores: [
 			'types/**',
+			'build/**',
+			'dist/**',
 			'test/smoke/fixtures/**'
 		]
 	},
 	...agConfig,
 	{
 		rules: {
-			// your custom rules here
+			// Preserve the repository's existing formatting while applying the shared lint rules.
+			'prettier/prettier': 'off'
 		}
 	}
 ];
