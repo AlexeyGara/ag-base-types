@@ -1,0 +1,15 @@
+{
+	"$schema": "https://typedoc.org/schema.json",
+	"name": "AG Base Types",
+	"entryPoints": ["global.d.ts"],
+	"tsconfig": "tsconfig.declarations.json",
+	"out": "build/docs",
+	"readme": "none",
+	"githubPages": true,
+	"includeVersion": true,
+	"requiredToBeDocumented": ["Function", "TypeAlias", "Interface"],
+	"validation": {
+		"notDocumented": true
+	},
+	"treatWarningsAsErrors": true
+}

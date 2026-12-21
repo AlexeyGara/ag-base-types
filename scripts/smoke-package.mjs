@@ -1,12 +1,13 @@
-// Packs the library and checks its CJS and ESM entry points and TypeScript declarations.
-// Uses a temporary npm cache and consumer install tree, then removes both.
+// Packs the library, then runs every global utility and checks every ambient declaration.
+// Uses isolated runtime and TypeScript consumers in a temporary directory, removed after the run.
 // Run with `pnpm smoke` or as part of `pnpm verify`.
 
 import { execFileSync } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
+import ts from 'typescript';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'ag-base-types-smoke-'));
@@ -34,41 +35,59 @@ try {
 	await mkdir(packageRoot, { recursive: true });
 	execFileSync('tar', ['-xzf', archive, '-C', packageRoot, '--strip-components=1']);
 
-	for(const fixture of ['consumer.cjs', 'consumer.mjs', 'consumer.cts', 'consumer.mts', 'consumer.legacy.ts']) {
+	for(const fixture of await readdir(fixturesRoot)) {
 		await cp(path.join(fixturesRoot, fixture), path.join(tempRoot, fixture));
 	}
+
+	const declarations = await readFile(path.join(projectRoot, 'global.d.ts'), 'utf8');
+	const { statements } = ts.createSourceFile('global.d.ts', declarations, ts.ScriptTarget.ESNext, true);
+	const functions = statements.filter(ts.isFunctionDeclaration).map(({ name }) => name.text);
+	const functionNames = [...new Set(functions)].sort();
+	const typeNames = statements
+		.filter((statement) => ts.isTypeAliasDeclaration(statement) || ts.isInterfaceDeclaration(statement))
+		.map(({ name, typeParameters }) => typeParameters?.length
+			? `${name.text}<${Array(typeParameters.length).fill('never').join(', ')}>`
+			: name.text);
+	await writeFile(path.join(tempRoot, 'global-functions.json'), JSON.stringify(functionNames));
+	await writeFile(path.join(tempRoot, 'ambient-probe.ts'), [
+		'export type AllGlobalTypes = [',
+		...typeNames.map((name) => `  ${name},`),
+		'];',
+		'export type AllGlobalFunctions = [',
+		...functionNames.map((name) => `  typeof globalThis.${name},`),
+		'];',
+	].join('\n'));
 
 	execFileSync(process.execPath, ['consumer.cjs'], { cwd: tempRoot, stdio: 'inherit' });
 	execFileSync(process.execPath, ['consumer.mjs'], { cwd: tempRoot, stdio: 'inherit' });
 
 	const compiler = path.join(projectRoot, 'node_modules/typescript/bin/tsc');
-	execFileSync(process.execPath, [
-		compiler,
-		'--noEmit',
-		'--strict',
-		'--target',
-		'ES2020',
-		'--module',
-		'NodeNext',
-		'--moduleResolution',
-		'NodeNext',
-		'consumer.cts',
-		'consumer.mts'
-	], { cwd: tempRoot, stdio: 'inherit' });
-	execFileSync(process.execPath, [
-		compiler,
-		'--noEmit',
-		'--strict',
-		'--target',
-		'ES2020',
-		'--module',
-		'ESNext',
-		'--moduleResolution',
-		'node',
-		'consumer.legacy.ts'
-	], { cwd: tempRoot, stdio: 'inherit' });
+	const checkTypes = (module, resolution, ...args) =>
+		execFileSync(process.execPath, [
+			compiler,
+			'--strict',
+			'--noUncheckedSideEffectImports',
+			'--target', 'ES2020',
+			'--module', module,
+			'--moduleResolution', resolution,
+			'ambient-probe.ts',
+			'ambient-types.ts',
+			...args
+		], { cwd: tempRoot, stdio: 'inherit' });
 
-	console.log('Package smoke checks passed: CommonJS, ESM, TypeScript CommonJS, TypeScript ESM, and legacy TypeScript resolution.');
+	for (const [source, output] of [['cts', 'cjs'], ['mts', 'mjs']]) {
+		for (const fixture of ['consumer', 'register']) {
+			checkTypes('NodeNext', 'NodeNext', '--outDir', 'compiled', `${fixture}.${source}`);
+			execFileSync(process.execPath, [`compiled/${fixture}.${output}`], { cwd: tempRoot, stdio: 'inherit' });
+		}
+	}
+
+	for (const fixture of ['consumer', 'register']) {
+		checkTypes('ESNext', 'node', '--noEmit', `${fixture}.legacy.ts`);
+	}
+	checkTypes('NodeNext', 'NodeNext', '--noEmit', '--types', '@alexey-gara/ag-base-types');
+
+	console.log(`Package smoke checks passed for ${functionNames.length} global functions and ${typeNames.length} global types.`);
 } finally {
 	await rm(tempRoot, { recursive: true, force: true });
 }

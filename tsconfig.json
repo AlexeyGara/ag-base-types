@@ -10,7 +10,7 @@
  */
 
 {
-	"extends": "@alexey-gara/ag-eslint-ts/tsconfig.json",
+	"extends": "@alexey-gara/ag-eslint-ts/tsconfig.v5.json",
 	"compilerOptions": {
 		"declaration": false,
 		"rootDir": ".",
@@ -19,6 +19,7 @@
 	"include": [
 		"global.d.ts",
 		"init.ts",
+		"register.ts",
 		"init-integer.ts",
 		"init-numeric.ts",
 		"init_angle.ts",

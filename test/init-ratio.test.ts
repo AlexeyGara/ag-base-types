@@ -1,3 +1,6 @@
+// Tests ratio, opacity, and percentage operations and their overflow handling.
+// Initializes the global helpers. Run with `pnpm test test/init-ratio.test.ts`.
+
 /*
  * Copyright © 2026 Alexey Gara (www.github.com/AlexeyGara)
  * Licensed under the MIT License.
@@ -344,7 +347,7 @@ describe('Ratio & Alpha types', () => {
 									   resolveOperateTestResult(testMethod,
 																source,
 																add,
-																undefined,
+																void 0,
 																resultOrError);
 								   });
 			});
@@ -364,7 +367,7 @@ describe('Ratio & Alpha types', () => {
 									   resolveOperateTestResult(testMethod,
 																source,
 																add,
-																undefined,
+																void 0,
 																resultOrError);
 								   });
 			});
@@ -458,9 +461,9 @@ describe('Ratio & Alpha types', () => {
 									   resolveOperateTestResult(testMethod,
 																source,
 																add,
-																undefined,
+																void 0,
 																resultOrError,
-																undefined,
+																void 0,
 																4);
 								   });
 			});
@@ -480,9 +483,9 @@ describe('Ratio & Alpha types', () => {
 									   resolveOperateTestResult(testMethod,
 																source,
 																add,
-																undefined,
+																void 0,
 																resultOrError,
-																undefined,
+																void 0,
 																4);
 								   });
 			});
@@ -1415,8 +1418,8 @@ describe('Ratio & Alpha types', () => {
 
 					const testMethod = jest.fn(roundPercent);
 						const testCases:Array<{ source:percent; floorRound:true | undefined; result:number }> = [
-						{ source: 45.4 as percent, floorRound: undefined, result: 45 },
-						{ source: 45.5 as percent, floorRound: undefined, result: 46 },
+						{ source: 45.4 as percent, floorRound: void 0, result: 45 },
+						{ source: 45.5 as percent, floorRound: void 0, result: 46 },
 						{ source: 45.9 as percent, floorRound: true, result: 45 },
 						{ source: 100 as percent, floorRound: true, result: 100 },
 						];
