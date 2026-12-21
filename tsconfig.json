@@ -10,20 +10,22 @@
  */
 
 {
-	"extends": "@alexey-gara/ag-eslint-ts/tsconfig.json",
+	"extends": "@alexey-gara/ag-eslint-ts/tsconfig.v5.json",
 	"compilerOptions": {
-		"declaration": true,
+		"declaration": false,
+		"rootDir": ".",
 		"strict": true
 	},
 	"include": [
 		"global.d.ts",
 		"init.ts",
+		"register.ts",
 		"init-integer.ts",
 		"init-numeric.ts",
 		"init_angle.ts",
 		"init-color.ts",
 		"init-ratio.ts",
 		"init-utils.ts",
-		"test/**/*"
+		"test/**/*.test.ts"
 	]
 }

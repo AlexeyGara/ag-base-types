@@ -1,3 +1,6 @@
+// Tests packed color conversions, optional opacity, and overflow handling.
+// Initializes the global helpers. Run with `pnpm test test/init-color.test.ts`.
+
 /*
  * Copyright © 2026 Alexey Gara (www.github.com/AlexeyGara)
  * Licensed under the MIT License.
@@ -287,7 +290,7 @@ describe('Color types', () => {
 	describe('\'rgbColorTo\' cast utility', () => {
 
 		test.each([
-					  [0xFFFFFF, undefined, 0xFFFFFFFF],
+					  [0xFFFFFF, void 0, 0xFFFFFFFF],
 					  [0xFFFFFF, 0, 0xFFFFFF00],
 					  [0xFFFFFF, 1, 0xFFFFFFFF],
 					  [0xFFFFFF, 0.1/*26*/, 0xFFFFFF1A],
@@ -295,7 +298,7 @@ describe('Color types', () => {
 					  [0xFFFFFF, 0.5/*128*/, 0xFFFFFF80],
 					  [0xFFFFFF, 0.9/*230*/, 0xFFFFFFE6],
 
-					  [0x000000, undefined, 0x000000FF],
+					  [0x000000, void 0, 0x000000FF],
 					  [0x000000, 0, 0x00000000],
 					  [0x000000, 1, 0x000000FF],
 					  [0x000000, 0.1/*26*/, 0x0000001A],
@@ -303,7 +306,7 @@ describe('Color types', () => {
 					  [0x000000, 0.5/*128*/, 0x00000080],
 					  [0x000000, 0.9/*230*/, 0x000000E6],
 
-					  [0x123456, undefined, 0x123456FF],
+					  [0x123456, void 0, 0x123456FF],
 					  [0x123456, 0, 0x12345600],
 					  [0x123456, 1, 0x123456FF],
 					  [0x123456, 0.1/*26*/, 0x1234561A],
@@ -318,7 +321,7 @@ describe('Color types', () => {
 		});
 
 		test.each([
-					  [0xFFFFFF, undefined, 0xFFFFFFFF],
+					  [0xFFFFFF, void 0, 0xFFFFFFFF],
 					  [0xFFFFFF, 0, 0x00FFFFFF],
 					  [0xFFFFFF, 1, 0xFFFFFFFF],
 					  [0xFFFFFF, 0.1/*26*/, 0x1AFFFFFF],
@@ -326,7 +329,7 @@ describe('Color types', () => {
 					  [0xFFFFFF, 0.5/*128*/, 0x80FFFFFF],
 					  [0xFFFFFF, 0.9/*230*/, 0xE6FFFFFF],
 
-					  [0x000000, undefined, 0xFF000000],
+					  [0x000000, void 0, 0xFF000000],
 					  [0x000000, 0, 0x00000000],
 					  [0x000000, 1, 0xFF000000],
 					  [0x000000, 0.1/*26*/, 0x1A000000],
@@ -334,7 +337,7 @@ describe('Color types', () => {
 					  [0x000000, 0.5/*128*/, 0x80000000],
 					  [0x000000, 0.9/*230*/, 0xE6000000],
 
-					  [0x123456, undefined, 0xFF123456],
+					  [0x123456, void 0, 0xFF123456],
 					  [0x123456, 0, 0x00123456],
 					  [0x123456, 1, 0xFF123456],
 					  [0x123456, 0.1/*26*/, 0x1a123456],

@@ -16,14 +16,18 @@ import { init_ratio }   from "./init-ratio";
 import { init_utils }   from "./init-utils";
 import { init_angle }   from "./init_angle";
 
-export default function init(global:object):void {
+/** Installs the base type helpers on the target and returns that same object. */
+export function init<T extends object>(target:T):T & Global {
 
-	const target:Global = global as Global;
+	const api = target as T & Global;
 
-	init_integer(target);
-	init_numeric(target);
-	init_angle(target);
-	init_color(target);
-	init_ratio(target);
-	init_utils(target);
+	init_integer(api);
+	init_numeric(api);
+	init_angle(api);
+	init_color(api);
+	init_ratio(api);
+	init_utils(api);
+	return api;
 }
+
+export default init;

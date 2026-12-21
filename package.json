@@ -1,40 +1,97 @@
 {
-  "name": "@alexey-gara/ag-base-types",
-  "version": "1.0.0",
-  "description": "Global base types",
-  "main": "init.ts",
-  "types": "global.d.ts",
-  "files": [
-    "global.d.ts",
-    "init.ts",
-    "init-integer.ts",
-    "init-numeric.ts",
-    "init_angle.ts",
-    "init-color.ts",
-    "init-ratio.ts",
-    "init-utils.ts"
-  ],
-  "scripts": {
-    "type-check": "tsc -p tsconfig.json --noEmit",
-    "type-check:watch": "npm run type-check -- --watch",
-    "lint": "eslint ./",
-    "lint:fix": "eslint ./ --fix",
-    "test": "jest",
-    "test:coverage": "jest --coverage && open coverage/lcov-report/index.html",
-    "deploy": "node deploy.cjs"
-  },
-  "keywords": [],
-  "author": "Alexey Gara",
-  "license": "MIT",
-  "packageManager": "pnpm@10.30.3",
-  "devDependencies": {
-    "@alexey-gara/ag-eslint-ts": "^1.0.6",
-    "eslint": "8.57.1",
-    "prettier": "3.5.3",
-    "typescript": "4.9.5",
-    "@types/jest": "^30.0.0",
-    "jest": "^30.2.0",
-    "ts-jest": "^29.4.6",
-    "jest-skipped-reporter": "^0.0.5"
-  }
+	"name": "@alexey-gara/ag-base-types",
+	"version": "1.0.0",
+	"description": "Compile-time base types and runtime helpers for validated numeric, angle, color, and ratio values.",
+	"main": "./cjs-entry.cjs",
+	"module": "./dist/esm/init.js",
+	"types": "./types/index.d.ts",
+	"exports": {
+		".": {
+			"import": {
+				"types": "./types/index.d.mts",
+				"default": "./dist/esm/init.js"
+			},
+			"require": {
+				"types": "./types/index.d.cts",
+				"default": "./cjs-entry.cjs"
+			}
+		},
+		"./register": {
+			"import": {
+				"types": "./types/register.d.mts",
+				"default": "./dist/esm/register.js"
+			},
+			"require": {
+				"types": "./types/register.d.cts",
+				"default": "./dist/cjs/register.js"
+			}
+		}
+	},
+	"typesVersions": {
+		"*": {
+			"register": ["./types/register.d.ts"]
+		}
+	},
+	"files": [
+		"cjs-entry.cjs",
+		"dist/cjs/**",
+		"dist/esm/**",
+		"types/**",
+		"global.d.ts",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"sideEffects": ["./dist/cjs/register.js", "./dist/esm/register.js"],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/AlexeyGara/ag-base-types.git"
+	},
+	"homepage": "https://github.com/AlexeyGara/ag-base-types#readme",
+	"bugs": {
+		"url": "https://github.com/AlexeyGara/ag-base-types/issues"
+	},
+	"scripts": {
+		"type-check": "tsc -p tsconfig.json --noEmit && pnpm type-check:declarations",
+		"type-check:declarations": "tsc -p tsconfig.declarations.json",
+		"type-check:watch": "tsc -p tsconfig.json --noEmit --watch",
+		"lint": "node scripts/lint.mjs",
+		"lint:fix": "node scripts/lint.mjs --fix",
+		"pretest": "pnpm type-check:declarations",
+		"test": "jest --runInBand",
+		"pretest:coverage": "pnpm type-check:declarations",
+		"test:coverage": "jest --coverage --runInBand",
+		"build": "node scripts/build.mjs",
+		"docs": "typedoc",
+		"smoke": "node scripts/smoke-package.mjs",
+		"verify": "pnpm type-check && pnpm lint && pnpm test:coverage && pnpm smoke && pnpm run docs",
+		"prepack": "node scripts/build.mjs"
+	},
+	"keywords": [
+		"typescript",
+		"base-types",
+		"numeric",
+		"angles",
+		"colors",
+		"ratios"
+	],
+	"author": "Alexey Gara",
+	"license": "MIT",
+	"publishConfig": {
+		"access": "public"
+	},
+	"packageManager": "pnpm@10.30.3",
+	"devDependencies": {
+		"@alexey-gara/ag-eslint-ts": "^1.2.2",
+		"@types/jest": "^30.0.0",
+		"eslint": "8.57.1",
+		"jest": "^30.2.0",
+		"jest-skipped-reporter": "^0.0.5",
+		"prettier": "3.5.3",
+		"ts-jest": "^29.4.6",
+		"typedoc": "0.28.20",
+		"typescript": "5.9.3"
+	}
 }

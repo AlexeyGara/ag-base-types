@@ -34,7 +34,7 @@ export function init_angle(target:Global):void {
 function plusDegrees180_Impl(source:degrees180, increment:number,
 							 handleOverflowOrThrowError?:OperateOverflowHandler<degrees180> | true):degrees180 {
 
-	if(/*Number.isNaN(increment)*/increment != increment) {
+	if(!Number.isFinite(increment)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'degrees180'-typed value is '${source}', but plus-operand is '${increment}'.`);
@@ -51,7 +51,7 @@ function plusDegrees180_Impl(source:degrees180, increment:number,
 function minusDegrees180_Impl(source:degrees180, decrement:number,
 							  handleOverflowOrThrowError?:OperateOverflowHandler<degrees180> | true):degrees180 {
 
-	if(/*Number.isNaN(decrement)*/decrement != decrement) {
+	if(!Number.isFinite(decrement)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'degrees180'-typed value is '${source}', but minus-operand is '${decrement}'.`);
@@ -68,7 +68,7 @@ function minusDegrees180_Impl(source:degrees180, decrement:number,
 function plusDegrees360_Impl(source:degrees360, increment:number,
 							 handleOverflowOrThrowError?:OperateOverflowHandler<degrees360> | true):degrees360 {
 
-	if(/*Number.isNaN(increment)*/increment != increment) {
+	if(!Number.isFinite(increment)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'degrees360'-typed value is '${source}', but plus-operand is '${increment}'.`);
@@ -85,7 +85,7 @@ function plusDegrees360_Impl(source:degrees360, increment:number,
 function minusDegrees360_Impl(source:degrees360, decrement:number,
 							  handleOverflowOrThrowError?:OperateOverflowHandler<degrees360> | true):degrees360 {
 
-	if(/*Number.isNaN(decrement)*/decrement != decrement) {
+	if(!Number.isFinite(decrement)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'degrees360'-typed value is '${source}', but minus-operand is '${decrement}'.`);
@@ -102,7 +102,7 @@ function minusDegrees360_Impl(source:degrees360, decrement:number,
 function plusDegrees_Impl(source:degrees, increment:number,
 						  handleOverflowOrThrowError?:OperateOverflowHandler<degrees> | true):degrees {
 
-	if(/*Number.isNaN(increment)*/increment != increment) {
+	if(!Number.isFinite(increment)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'degrees'-typed value is '${source}', but plus-operand is '${increment}'.`);
@@ -119,7 +119,7 @@ function plusDegrees_Impl(source:degrees, increment:number,
 function minusDegrees_Impl(source:degrees, decrement:number,
 						   handleOverflowOrThrowError?:OperateOverflowHandler<degrees> | true):degrees {
 
-	if(/*Number.isNaN(decrement)*/decrement != decrement) {
+	if(!Number.isFinite(decrement)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'degrees'-typed value is '${source}', but minus-operand is '${decrement}'.`);
@@ -136,7 +136,7 @@ function minusDegrees_Impl(source:degrees, decrement:number,
 function plusRadians_Impl(source:radians, increment:number,
 						  handleOverflowOrThrowError?:OperateOverflowHandler<radians> | true):radians {
 
-	if(/*Number.isNaN(increment)*/increment != increment) {
+	if(!Number.isFinite(increment)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'radians'-typed value is '${source}', but plus-operand is '${increment}'.`);
@@ -153,7 +153,7 @@ function plusRadians_Impl(source:radians, increment:number,
 function minusRadians_Impl(source:radians, decrement:number,
 						   handleOverflowOrThrowError?:OperateOverflowHandler<radians> | true):radians {
 
-	if(/*Number.isNaN(decrement)*/decrement != decrement) {
+	if(!Number.isFinite(decrement)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
 				`Incompatible types!\nTarget 'radians'-typed value is '${source}', but minus-operand is '${decrement}'.`);
@@ -170,10 +170,10 @@ function minusRadians_Impl(source:radians, decrement:number,
 function asDegrees180_Impl(source:number,
 						   handleOverflowOrThrowError?:SourceOverflowHandler<degrees180> | true):degrees180 {
 
-	if(/*Number.isNaN(source)*/source != source) {
+	if(!Number.isFinite(source)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
-				`Incompatible type!\nTarget 'degrees180'-typed value '${source}' is not a number.`);
+				`Incompatible type!\nTarget 'degrees180'-typed value '${source}' is not a finite number.`);
 		}
 		if(handleOverflowOrThrowError) {
 			return handleOverflowOrThrowError(source);
@@ -215,10 +215,10 @@ function asDegrees180_Impl(source:number,
 function asDegrees360_Impl(source:number,
 						   handleOverflowOrThrowError?:SourceOverflowHandler<degrees360> | true):degrees360 {
 
-	if(/*Number.isNaN(source)*/source != source) {
+	if(!Number.isFinite(source)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
-				`Incompatible type!\nTarget 'degrees360'-typed value '${source}' is not a number.`);
+				`Incompatible type!\nTarget 'degrees360'-typed value '${source}' is not a finite number.`);
 		}
 		if(handleOverflowOrThrowError) {
 			return handleOverflowOrThrowError(source);
@@ -256,10 +256,10 @@ function asDegrees360_Impl(source:number,
 
 function asDegrees_Impl(source:number, handleOverflowOrThrowError?:SourceOverflowHandler<degrees> | true):degrees {
 
-	if(/*Number.isNaN(source)*/source != source) {
+	if(!Number.isFinite(source)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
-				`Incompatible type!\nTarget 'degrees'-typed value '${source}' is not a number.`);
+				`Incompatible type!\nTarget 'degrees'-typed value '${source}' is not a finite number.`);
 		}
 		if(handleOverflowOrThrowError) {
 			return handleOverflowOrThrowError(source);
@@ -272,10 +272,10 @@ function asDegrees_Impl(source:number, handleOverflowOrThrowError?:SourceOverflo
 
 function asRadians_Impl(source:number, handleOverflowOrThrowError?:SourceOverflowHandler<radians> | true):radians {
 
-	if(/*Number.isNaN(source)*/source != source) {
+	if(!Number.isFinite(source)) {
 		if(handleOverflowOrThrowError === true) {
 			throw new Error(
-				`Incompatible type!\nTarget 'radians'-typed value '${source}' is not a number.`);
+				`Incompatible type!\nTarget 'radians'-typed value '${source}' is not a finite number.`);
 		}
 		if(handleOverflowOrThrowError) {
 			return handleOverflowOrThrowError(source);

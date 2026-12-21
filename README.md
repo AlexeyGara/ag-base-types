@@ -1,0 +1,136 @@
+# @alexey-gara/ag-base-types
+
+Reusable TypeScript base types and runtime helpers for bounded integers, numeric values, angles, colors, ratios, percentages, and common value checks.
+
+The package supports CommonJS and ESM. Its declarations make the types and utility signatures available throughout a TypeScript project. The runtime can install the utilities on a separate object or on `globalThis`.
+
+## Install
+
+```bash
+npm install @alexey-gara/ag-base-types
+```
+
+Or with pnpm:
+
+```bash
+pnpm add @alexey-gara/ag-base-types
+```
+
+The package requires Node.js 18 or newer. It has no runtime dependencies.
+
+## Choose how to load the helpers
+
+Use the main entry point to control where and when the helpers are installed. Use `/register` to install them globally as soon as the import runs.
+
+### ESM initializer
+
+```ts
+import init from '@alexey-gara/ag-base-types';
+
+const helpers = init({});
+const byte = helpers.asUInt8(300); // 255
+const angle = helpers.asDegrees360(-90); // 270
+```
+
+ESM also exposes the named export `import { init } from '@alexey-gara/ag-base-types'`.
+
+### CommonJS initializer
+
+```js
+const init = require('@alexey-gara/ag-base-types');
+
+const helpers = init({});
+console.log(helpers.asUInt8(300)); // 255
+```
+
+In a TypeScript CommonJS project or a `.cts` file, use `import = require`.
+
+```ts
+import init = require('@alexey-gara/ag-base-types');
+
+const helpers = init({ name: 'my-app' });
+const byte: uint8 = helpers.asUInt8(200);
+```
+
+The initializer returns the same object with the helpers attached. When initialized, the library also installs missing `first()` and `last()` methods on `Array.prototype` for `extArray`.
+
+### Global runtime functions
+
+Put the registration import in the application entry point before any code that calls the globals.
+
+```ts
+import '@alexey-gara/ag-base-types/register';
+
+const percent: percent = asPercent(42.5);
+```
+
+In an ESM JavaScript file use the same import. In CommonJS JavaScript use `require('@alexey-gara/ag-base-types/register')`. If you need to choose when to register, load the main entry point and call `init(globalThis)` instead.
+
+### Global TypeScript declarations only
+
+Importing either entry point exposes the ambient declarations to the entire TypeScript project. To load declarations without running JavaScript, add the package in the consuming project's `tsconfig.json`.
+
+```json
+{
+  "compilerOptions": {
+    "types": ["@alexey-gara/ag-base-types"]
+  }
+}
+```
+
+Keep any other entries you already have in `types`, such as `node`. This form lets you use types like `uint8` or `PlainObject` immediately. Calls such as `asUInt8(200)` also require runtime registration.
+
+The package provides separate declarations for NodeNext ESM and CommonJS and a fallback for classic Node resolution. The consuming project keeps its own TypeScript and ESLint settings.
+
+## What the library provides
+
+- Narrowed aliases for integer, numeric, angle, color, ratio, opacity, and percentage values.
+- Safe conversion and arithmetic helpers such as `asUInt8`, `plusUInt8`, `asDegrees180`, `asColorRGBA`, and `multiplyRatio`.
+- Optional overflow or invalid-input callbacks, or a `true` argument to throw an error.
+- Shared utility helpers for defined values, functions, arrays, and defaults.
+
+See the [generated API reference](https://alexeygara.github.io/ag-base-types/) for the latest stable release or [`global.d.ts`](./global.d.ts) for the current source.
+
+`Something` accepts strings, booleans, numbers, and objects. `Defined` also accepts symbols and bigints. Both exclude null and undefined. `EmptyObject` is an object without property values. `PlainObject` accepts string-keyed records of JSON-shaped values, including nested records and arrays.
+
+### About the numeric aliases
+
+The numeric aliases are TypeScript literal unions containing representative values and boundaries. They do not model every possible number in their documented mathematical ranges. For example, `uint8` is not identical to all integers from 0 through 255. Use the conversion helpers to validate and normalize arbitrary `number` values before treating them as one of these aliases.
+
+The runtime helpers accept JavaScript numbers, including fractional values where appropriate. Integer conversions truncate toward zero and normalize to their documented bounds. Angle helpers normalize non-finite inputs to `0` in their default flow.
+
+`Empty` includes `null`, `undefined`, `0`, and `''`. `asDefault` returns the fallback for these values, `NaN`, and both infinities.
+
+## Development
+
+This repository builds with TypeScript 5.9 and extends `@alexey-gara/ag-eslint-ts/tsconfig.v5.json`. Both build configurations inherit these rules. ESLint uses the dependency's flat configuration with this repository's formatting preference.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm type-check
+pnpm lint
+pnpm test:coverage
+pnpm build
+pnpm smoke
+pnpm run docs
+pnpm verify
+```
+
+`pnpm verify` checks TypeScript, runs ESLint and Jest with 100% coverage thresholds, builds both module formats, and tests the actual npm tarball. Smoke checks call every declared global utility and compile references to every global type. TypeDoc builds the HTML API reference from `global.d.ts` into `build/docs` and fails the check if a declaration lacks documentation.
+
+`pnpm type-check:declarations` checks `global.d.ts` with `skipLibCheck: false`. The test and build commands run this check, and the smoke checks validate the packed declarations as a consumer would.
+
+## Releases and npm publishing
+
+`verify` runs on pushes to `main` and `develop`, on pull requests, and when called by another workflow. After a release is published, `publish.yml` verifies that the tag matches `v<version>` from `package.json` and that the tagged commit is on `main`. It publishes stable releases to npm under `latest` and prereleases under `next`. Stable releases also deploy the generated API reference to GitHub Pages.
+
+Before the first release, configure these services:
+
+1. In GitHub, set **Settings → Pages → Source** to **GitHub Actions**. The `github-pages` environment must allow the release tag. The site serves the generated documentation.
+2. If the npm package does not exist yet, add the Actions secret `NPM_BOOTSTRAP_TOKEN` with a granular npm token authorized to publish in the `@alexey-gara` scope. Once the first version is published, add a Trusted Publisher for `AlexeyGara/ag-base-types`, workflow `publish.yml`, with no environment. Remove the bootstrap secret after setup so subsequent releases use OIDC.
+
+Open the release PR from `develop` into `main` and wait for `verify`. After the release PR merges, create and publish a GitHub Release on that commit. For the first release use `v1.0.0`. Bump the package version before each later release.
+
+## License
+
+[MIT](./LICENSE)
