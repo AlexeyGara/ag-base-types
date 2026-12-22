@@ -1,4 +1,4 @@
-// Checks that the packed declarations distinguish records, empty objects, and defined values.
+// Checks object types, numeric literals and color conversions in the packed declarations.
 // Compiled by `pnpm smoke` against each supported type resolution mode.
 
 const plain: PlainObject = { nested: [{ name: 'value', enabled: true }, null] };
@@ -25,3 +25,22 @@ const badDefined: Defined = undefined;
 
 void [plain, empty, something, defined, badEmptyPrimitive, badEmptyRecord, badEmptySymbol,
 	badPlainArray, badPlainMethod, badPlainDate, badSomething, badDefined];
+
+type AssertNever<T extends never> = T;
+type RemovedLiterals = AssertNever<
+	| Extract<uint8, 9>
+	| Extract<int8, 9 | -9 | -11 | -12 | -13 | -14>
+	| Extract<degrees, 0.001>
+	| Extract<ratio, 0.4 | 0.6>
+	| Extract<percent, 2>
+	| Extract<numberZeroOrMore, 10000 | 100000>
+>;
+
+const signedAngles: degrees180[] = [-1, 0.1, 1];
+const smallAngle: degrees360 = 0.1;
+const red: colorRGB = 0xFF0000;
+const argbRed: colorARGB = 0xFFFF0000;
+const rgbaRed: colorRGBA = 0xFF0000FF;
+// @ts-expect-error An RGB result needs explicit conversion to ARGB.
+const mixedColor: colorARGB = asColorRGB(red);
+void [signedAngles, smallAngle, argbRed, rgbaRed, mixedColor];

@@ -101,6 +101,33 @@ The runtime helpers accept JavaScript numbers, including fractional values where
 
 `Empty` includes `null`, `undefined`, `0`, and `''`. `asDefault` returns the fallback for these values, `NaN`, and both infinities.
 
+### Migrating from 1.x to 2.0
+
+Version 2 changes which numeric literals TypeScript accepts directly. Runtime ranges and conversions stay the same. If an assignment or function argument fails to compile, use the conversion helper for the target type.
+
+| Affected types | Removed literals | Example replacement |
+| --- | --- | --- |
+| `pint8`, `uint4` and wider integer types | `9` | `asUInt8(9)` for a byte |
+| `int8` and wider signed types | `-9`, `-11`, `-12`, `-13`, `-14` | `asInt8(-11)` |
+| `degrees180`, `degrees360`, `degrees` | `0.001` | `asDegrees360(0.001)` |
+| `ratio`, `alpha` | `0.4`, `0.6` | `asAlpha(0.4)` |
+| `percent`, `alpha100` | `2` | `asPercent(2)` |
+| `numberMoreZero`, `numberZeroOrMore` | `10000`, `100000` | `asGreater0(10000)` |
+
+These changes also apply to types that include the affected unions. For example, `colorRGB`, `colorARGB` and `colorRGBA` inherit the integer changes. The explicit color constants remain available. Both normalized degree types now accept `0.1`, and `degrees180` also accepts `1` and `-1`.
+
+For equality checks against a removed literal, compare with a value of the same type.
+
+```ts
+import '@alexey-gara/ag-base-types/register';
+
+const opacity: alpha = asAlpha(0.4);
+const dimBlue: colorRGB = asColorRGB(0x000009);
+function isDimBlue(color: colorRGB): boolean {
+  return color === dimBlue;
+}
+```
+
 ## Development
 
 This repository builds with TypeScript 5.9 and extends `@alexey-gara/ag-eslint-ts/tsconfig.v5.json`. Both build configurations inherit these rules. ESLint uses the dependency's flat configuration with this repository's formatting preference.
