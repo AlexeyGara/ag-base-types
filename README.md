@@ -22,14 +22,44 @@ The package supports CommonJS and ESM. Its declarations make the types and utili
 
 ## Features
 
-- Use TypeScript aliases like `uint8`, `degrees180`, and `colorRGB` without per-file imports.
-- Clamp integer results, throw on overflow, or supply a custom callback.
-- Normalize angles in degrees or radians.
-- Convert RGB colors to and from ARGB and RGBA.
-- Keep ratios, opacity, and percentages within their ranges.
-- Load types alone or use runtime helpers with zero dependencies.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🧩 TypeScript aliases</strong><br>
+      Use <code>uint8</code>, <code>degrees180</code>, and <code>colorRGB</code> across your project without per-file imports.
+    </td>
+    <td width="50%" valign="top">
+      <strong>📦 Zero runtime dependencies</strong><br>
+      Load types alone, attach helpers to an object with <code>init({})</code>, or register them globally.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <strong>🔢 Bounded integers</strong><br>
+      Clamp results, throw on overflow, or use a callback.<br>
+      <code>asUInt8(300)</code> → <code>255</code>
+    </td>
+    <td valign="top">
+      <strong>🧭 Angle normalization</strong><br>
+      Wrap angles in degrees or radians.<br>
+      <code>asDegrees360(-90)</code> → <code>270</code>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <strong>🎨 Packed colors</strong><br>
+      Convert RGB colors to and from ARGB and RGBA.<br>
+      <code>colorToRGBA(0, 0.5)</code> → <code>0x00000080</code>
+    </td>
+    <td valign="top">
+      <strong>🎚️ Ratios and percentages</strong><br>
+      Keep ratios, opacity, and percentages in range.<br>
+      <code>asPercent(125)</code> → <code>100</code>
+    </td>
+  </tr>
+</table>
 
-[Browse the API reference](https://alexeygara.github.io/ag-base-types/)
+📖 **[Browse the API reference →](https://alexeygara.github.io/ag-base-types/)**
 
 ---
 
