@@ -1,6 +1,6 @@
 {
 	"name": "@alexey-gara/ag-base-types",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Compile-time base types and runtime helpers for validated numeric, angle, color, and ratio values.",
 	"main": "./cjs-entry.cjs",
 	"module": "./dist/esm/init.js",

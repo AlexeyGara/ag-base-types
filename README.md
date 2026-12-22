@@ -124,12 +124,11 @@ pnpm verify
 
 `verify` runs on pushes to `main` and `develop`, on pull requests, and when called by another workflow. After a release is published, `publish.yml` verifies that the tag matches `v<version>` from `package.json` and that the tagged commit is on `main`. It publishes stable releases to npm under `latest` and prereleases under `next`. Stable releases also deploy the generated API reference to GitHub Pages.
 
-Before the first release, configure these services:
+The npm package uses [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for GitHub Actions. Its publisher must match `AlexeyGara/ag-base-types`, the `publish.yml` workflow, and an empty environment name, with `npm publish` permitted. The workflow authenticates through OIDC using its `id-token: write` permission.
 
-1. In GitHub, set **Settings → Pages → Source** to **GitHub Actions**. The `github-pages` environment must allow the release tag. The site serves the generated documentation.
-2. If the npm package does not exist yet, add the Actions secret `NPM_BOOTSTRAP_TOKEN` with a granular npm token authorized to publish in the `@alexey-gara` scope. Once the first version is published, add a Trusted Publisher for `AlexeyGara/ag-base-types`, workflow `publish.yml`, with no environment. Remove the bootstrap secret after setup so subsequent releases use OIDC.
+GitHub Pages uses **GitHub Actions** as its source. The `github-pages` environment must allow the release tag to deploy the API reference.
 
-Open the release PR from `develop` into `main` and wait for `verify`. After the release PR merges, create and publish a GitHub Release on that commit. For the first release use `v1.0.0`. Bump the package version before each later release.
+Bump the package version, open a release PR from `develop` into `main`, and wait for `verify`. After the PR merges, create and publish a GitHub Release on that commit with the tag matching the version, such as `v1.0.1`.
 
 ## License
 

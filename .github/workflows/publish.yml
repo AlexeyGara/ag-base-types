@@ -35,7 +35,6 @@ jobs:
       - name: Publish to npm
         run: npm publish --access public --ignore-scripts --tag "$NPM_DIST_TAG"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
           NPM_DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
 
   deploy-docs:
