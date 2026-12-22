@@ -35,7 +35,7 @@ type DoublePi = 		6.283185307179586;
 /** An integer in the runtime range 0 to 7. Use {@link asPInt4} for values beyond the literals enumerated by this type. */
 type pint4 = 			0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 /** An integer in the runtime range 0 to 127. Use {@link asPInt8} for values beyond the literals enumerated by this type. */
-type pint8 = 			pint4 | 8 | 9 | 10 | 16 | 32 | 64 | 100 | /*127*/0x7F;
+type pint8 = 			pint4 | 8 | 10 | 16 | 32 | 64 | 100 | /*127*/0x7F;
 /** An integer in the runtime range 0 to 32,767. Use {@link asPInt16} for values beyond the literals enumerated by this type. */
 type pint16 = 			pint8 | 128 | 256 | 512 | 1024 | 1000 | 2048 | 4096 | 8192 | 10000 | 16384 | /*32767*/0x7FFF;
 /** An integer in the runtime range 0 to 2³¹ − 1. Use {@link asPInt32} for values beyond the literals enumerated by this type. */
@@ -43,7 +43,7 @@ type pint32 = 			pint16 | 32768 | 65536 | 100000 | 1000000 | /*2147483647*/0x7FF
 /** An integer in the runtime range 0 to Number.MAX_SAFE_INTEGER. Use {@link asPInt} for values beyond the literals enumerated by this type. */
 type pint = 			pint32 | 2147483648 | /*9223372036854775807*/ 9007199254740991;
 /** An integer in the runtime range 0 to 15. Use {@link asUInt4} for values beyond the literals enumerated by this type. */
-type uint4 = 			pint4 | 8 | 9 | 10 | /*15*/0xF;
+type uint4 = 			pint4 | 8 | 10 | /*15*/0xF;
 /** An integer in the runtime range 0 to 255. Use {@link asUInt8} for values beyond the literals enumerated by this type. */
 type uint8 = 			uint4 | pint8 | /*255*/0xFF;
 /** An integer in the runtime range 0 to 65,535. Use {@link asUInt16} for values beyond the literals enumerated by this type. */
@@ -55,39 +55,39 @@ type uint = 			uint32 | pint | /*18446744073709551615*/ 9007199254740991;
 /** An integer in the runtime range −8 to 7. Use {@link asInt4} for values beyond the literals enumerated by this type. */
 type int4 = 			pint4 | -1 | -2 | -3 | -4 | -5 | -6 | -7 | -8;
 /** An integer in the runtime range −128 to 127. Use {@link asInt8} for values beyond the literals enumerated by this type. */
-type int8 = 			uint4 | int4 | pint8 | -9 | -10 | -11 | -12 | -13 | -14 | /*-15*/-0xF | -100 | /*-128*/-0x80;
+type int8 = 			uint4 | int4 | pint8 | -10 | /*-15*/-0xF | -100 | /*-128*/-0x80;
 /** An integer in the runtime range −32,768 to 32,767. Use {@link asInt16} for values beyond the literals enumerated by this type. */
 type int16 = 			uint8 | int8 | pint16 | -128 | -256 | -512 | -1024 | -1000 | -2048 | -4096 | -8192 | -10000 | -16384 | /*-32768*/-0x8000;
 /** An integer in the runtime range −2³¹ to 2³¹ − 1. Use {@link asInt32} for values beyond the literals enumerated by this type. */
 type int32 = 			uint16 | int16 | pint32 | -32768 | -65536 | -100000 | -1000000 | /*-2147483648*/-0x80000000;
 /** An integer in the runtime range Number.MIN_SAFE_INTEGER to Number.MAX_SAFE_INTEGER. Use {@link asInt} for values beyond the literals enumerated by this type. */
 type int = 				uint32 | int32 | pint | /*-9223372036854775808*/ -9007199254740991;
-/** A degree angle normalized to (−180, 180]. The union lists representative literals; use {@link asDegrees180} for other values. */
-type degrees180 = 		0 | 0.001 | 45 | 90 | 135 | 180 | -45 | -90 | -135 | -179.999;
-/** A degree angle normalized to [0, 360). The union lists representative literals; use {@link asDegrees360} for other values. */
-type degrees360 = 		0 | 0.001 | 45 | 90 | 135 | 180 | 225 | 270 | 315 | 359.999;
+/** A degree angle normalized to (−180.0, 180.0]. The union lists representative literals; use {@link asDegrees180} for other values. */
+type degrees180 = 		0 | 0.1 | 1 | 45 | 90 | 135 | 180 | -1 | -45 | -90 | -135 | -179.999;
+/** A degree angle normalized to [0.0, 360.0). The union lists representative literals; use {@link asDegrees360} for other values. */
+type degrees360 = 		0 | 0.1 | 45 | 90 | 135 | 180 | 225 | 270 | 315 | 359.999;
 /** A finite degree angle with no wrapping range. The union lists representative literals; use {@link asDegrees} for other values. */
 type degrees = 			degrees180 | degrees360 | 360 | 450 | -180 | -360 | -450;
 /** A radian angle whose runtime range is (−2π, 2π). The union lists representative literals; use {@link asRadians} to normalize a number. */
 type radians = 			0 | HalfPi | Pi | DoublePi | NegativeHalfPi | NegativePi;
 /** A packed unsigned 24-bit RGB color with red in the most significant byte. Use {@link asColorRGB} for numbers outside the representative literal union. */
-type colorRGB = 		uint16 | int16 | 0x000000 | 0xFFFFFF | 0xFFFF00 | 0xFF00FF | 0x00FFFF | 0xFF0000 | 0x00FF00 | 0x0000FF;
+type colorRGB = 		uint16 | int16 | 0x000000 | 0xFFFFFF;
 /** A packed unsigned 32-bit color with alpha in the most significant byte, followed by red, green, and blue. See {@link asColorARGB}. */
-type colorARGB = 		uint32 | int32 | 0xFF000000 | 0xFFFFFFFF | 0x00000000 | 0x00FFFFFF | 0xFFFFFF00 | 0xFF00FFFF | 0xFFFF00FF | 0xFFFF0000 | 0xFF00FF00 | 0xFF0000FF;
+type colorARGB = 		uint32 | int32 | 0xFF000000 | 0xFFFFFFFF | 0x00000000 | 0x00FFFFFF;
 /** A packed unsigned 32-bit color with red, green, blue, and alpha in byte order from most to least significant. See {@link asColorRGBA}. */
-type colorRGBA = 		uint32 | int32 | 0x000000FF | 0xFFFFFFFF | 0x00000000 | 0xFFFFFF00 | 0xFF0000FF | 0x00FF00FF | 0x0000FFFF |	0xFF000000 | 0x00FF0000 | 0x0000FF00;
-/** A dimensionless factor from 0 to 1. The union lists representative literals; use {@link asRatio} for arbitrary numbers. */
-type ratio = 			0 | 0.1 | 0.2 | 0.25 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.75 | 0.8 | 0.9 | 1.0;
-/** Opacity from 0 (transparent) to 1 (opaque). An alias of {@link ratio}; use {@link asAlpha} to normalize a number. */
+type colorRGBA = 		uint32 | int32 | 0x000000FF | 0xFFFFFFFF | 0x00000000 | 0xFFFFFF00;
+/** A dimensionless factor from 0.0 to 1.0. The union lists representative literals; use {@link asRatio} for arbitrary numbers. */
+type ratio = 			0 | 0.1 | 0.2 | 0.25 | 0.3 | 0.5 | 0.7 | 0.75 | 0.8 | 0.9 | 1.0;
+/** Opacity from 0.0 (transparent) to 1.0 (opaque). An alias of {@link ratio}; use {@link asAlpha} to normalize a number. */
 type alpha = 			ratio;
-/** A percentage from 0 to 100. The union lists representative literals; use {@link asPercent} for arbitrary numbers. */
-type percent = 			0 | 0.1 | 1 | 2 | 5 | 10 | 15 | 20 | 25 | 30 | 50 | 75 | 80 | 90 | 99.9 | 100;
-/** Opacity from 0 (transparent) to 100 (opaque). An alias of {@link percent}; see {@link asAlpha100}. */
+/** A percentage from 0.0 to 100.0. The union lists representative literals; use {@link asPercent} for arbitrary numbers. */
+type percent = 			0 | 0.1 | 1 | 5 | 10 | 15 | 20 | 25 | 30 | 50 | 75 | 80 | 90 | 99.9 | 100;
+/** Opacity from 0.0 (transparent) to 100.0 (opaque). An alias of {@link percent}; see {@link asAlpha100}. */
 type alpha100 = 		percent;
 /** An unsigned integer strictly above zero and no larger than Number.MAX_SAFE_INTEGER. See {@link asUIntNot0}. */
 type uintMoreZero = 	Exclude<uint, 0>;
 /** A representative union for positive numbers. {@link asGreater0} maps nonpositive values and NaN to 1 and preserves positive infinity. */
-type numberMoreZero = 	0.1 | 0.25 | 0.3 | 0.5 | 0.7 | 0.75 | 0.9 | 1.0 | 1.1 | 1.5 | 2 | 10 | 100 | 1000 | 10000 | 100000;
+type numberMoreZero = 	0.1 | 0.25 | 0.3 | 0.5 | 0.7 | 0.75 | 0.9 | 1.0 | 1.1 | 1.5 | 2 | 10 | 100 | 1000;
 /** A representative union for nonnegative numbers. {@link as0orGreater} maps negative values and NaN to 0 and preserves positive infinity. */
 type numberZeroOrMore = numberMoreZero | 0;
 /** A representative union of the library’s integer literals. See {@link asInt} for a signed runtime conversion. */
