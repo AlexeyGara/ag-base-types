@@ -1,8 +1,35 @@
 # @alexey-gara/ag-base-types
 
+<p align="left">
 Reusable TypeScript base types and runtime helpers for bounded integers, numeric values, angles, colors, ratios, percentages, and common value checks.
+</p>
+
+<p align="left">
+  <a href="https://www.npmjs.com/package/@alexey-gara/ag-base-types">
+    <img src="https://img.shields.io/npm/v/@alexey-gara/ag-base-types" alt="npm version" />
+  </a>
+  <a href="https://www.npmjs.com/package/@alexey-gara/ag-base-types">
+    <img src="https://img.shields.io/npm/dm/@alexey-gara/ag-base-types" alt="npm downloads" />
+  </a>
+  <a href="https://github.com/AlexeyGara/ag-base-types/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/AlexeyGara/ag-base-types" alt="license" />
+  </a>
+</p>
 
 The package supports CommonJS and ESM. Its declarations make the types and utility signatures available throughout a TypeScript project. The runtime can install the utilities on a separate object or on `globalThis`.
+
+---
+
+## Features
+
+- Use TypeScript aliases like `uint8`, `degrees180`, and `colorRGB` without per-file imports.
+- Clamp integer results, throw on overflow, or supply a custom callback.
+- Normalize angles in degrees or radians.
+- Convert RGB colors to and from ARGB and RGBA.
+- Keep ratios, opacity, and percentages within their ranges.
+- Load types alone or use runtime helpers with zero dependencies.
+
+---
 
 ## Install
 
