@@ -29,6 +29,8 @@ The package supports CommonJS and ESM. Its declarations make the types and utili
 - Keep ratios, opacity, and percentages within their ranges.
 - Load types alone or use runtime helpers with zero dependencies.
 
+[Browse the API reference](https://alexeygara.github.io/ag-base-types/)
+
 ---
 
 ## Install
