@@ -1,4 +1,4 @@
-# @alexey-gara/ag-base-types
+# ag-base-types
 
 <p align="left">
 Reusable TypeScript base types and runtime helpers for bounded integers, numeric values, angles, colors, ratios, percentages, and common value checks.
