@@ -1,8 +1,67 @@
-# @alexey-gara/ag-base-types
+# ag-base-types
 
+<p align="left">
 Reusable TypeScript base types and runtime helpers for bounded integers, numeric values, angles, colors, ratios, percentages, and common value checks.
+</p>
+
+<p align="left">
+  <a href="https://www.npmjs.com/package/@alexey-gara/ag-base-types">
+    <img src="https://img.shields.io/npm/v/@alexey-gara/ag-base-types" alt="npm version" />
+  </a>
+  <a href="https://www.npmjs.com/package/@alexey-gara/ag-base-types">
+    <img src="https://img.shields.io/npm/dm/@alexey-gara/ag-base-types" alt="npm downloads" />
+  </a>
+  <a href="https://github.com/AlexeyGara/ag-base-types/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/AlexeyGara/ag-base-types" alt="license" />
+  </a>
+</p>
 
 The package supports CommonJS and ESM. Its declarations make the types and utility signatures available throughout a TypeScript project. The runtime can install the utilities on a separate object or on `globalThis`.
+
+---
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🧩 TypeScript aliases</strong><br>
+      Use <code>uint8</code>, <code>degrees180</code>, and <code>colorRGB</code> across your project without per-file imports.
+    </td>
+    <td width="50%" valign="top">
+      <strong>📦 Zero runtime dependencies</strong><br>
+      Load types alone, attach helpers to an object with <code>init({})</code>, or register them globally.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <strong>🔢 Bounded integers</strong><br>
+      Clamp results, throw on overflow, or use a callback.<br>
+      <code>asUInt8(300)</code> → <code>255</code>
+    </td>
+    <td valign="top">
+      <strong>🧭 Angle normalization</strong><br>
+      Wrap angles in degrees or radians.<br>
+      <code>asDegrees360(-90)</code> → <code>270</code>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <strong>🎨 Packed colors</strong><br>
+      Convert RGB colors to and from ARGB and RGBA.<br>
+      <code>colorToRGBA(0, 0.5)</code> → <code>0x00000080</code>
+    </td>
+    <td valign="top">
+      <strong>🎚️ Ratios and percentages</strong><br>
+      Keep ratios, opacity, and percentages in range.<br>
+      <code>asPercent(125)</code> → <code>100</code>
+    </td>
+  </tr>
+</table>
+
+📖 **[Browse the API reference →](https://alexeygara.github.io/ag-base-types/)**
+
+---
 
 ## Install
 
