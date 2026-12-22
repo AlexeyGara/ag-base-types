@@ -47,7 +47,7 @@
 	"sideEffects": ["./dist/cjs/register.js", "./dist/esm/register.js"],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/AlexeyGara/ag-base-types.git"
+		"url": "git+https://github.com/AlexeyGara/ag-base-types.git"
 	},
 	"homepage": "https://github.com/AlexeyGara/ag-base-types#readme",
 	"bugs": {
