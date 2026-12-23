@@ -1,0 +1,9 @@
+packages:
+  - '.'
+
+publicHoistPattern:
+  - '*eslint*'
+  - '*prettier*'
+
+# Run declaration checks before Jest via pretest and pretest:coverage.
+enablePrePostScripts: true

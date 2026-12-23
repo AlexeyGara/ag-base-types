@@ -39,6 +39,7 @@
 		"types/**",
 		"global.d.ts",
 		"README.md",
+		"CHANGELOG.md",
 		"LICENSE"
 	],
 	"engines": {

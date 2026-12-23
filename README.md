@@ -208,13 +208,15 @@ pnpm verify
 
 ## Releases and npm publishing
 
+See the [changelog](./CHANGELOG.md) for release notes and links to the merged pull requests.
+
 `verify` runs on pushes to `main` and `develop`, on pull requests, and when called by another workflow. After a release is published, `publish.yml` verifies that the tag matches `v<version>` from `package.json` and that the tagged commit is on `main`. It publishes stable releases to npm under `latest` and prereleases under `next`. Stable releases also deploy the generated API reference to GitHub Pages.
 
 The npm package uses [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for GitHub Actions. Its publisher must match `AlexeyGara/ag-base-types`, the `publish.yml` workflow, and an empty environment name, with `npm publish` permitted. The workflow authenticates through OIDC using its `id-token: write` permission.
 
 GitHub Pages uses **GitHub Actions** as its source. The `github-pages` environment must allow the release tag to deploy the API reference.
 
-Bump the package version, open a release PR from `develop` into `main`, and wait for `verify`. After the PR merges, create and publish a GitHub Release on that commit with the tag matching the version, such as `v1.0.1`.
+When bumping the package version, move the unreleased changes under the new version in `CHANGELOG.md` and update the comparison link. Open a release PR from `develop` into `main` and wait for `verify`. After the PR merges, publish a GitHub Release on that commit with the matching `v<version>` tag.
 
 ## License
 
