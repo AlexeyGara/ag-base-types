@@ -6,6 +6,7 @@ Release dates use UTC. Each version links to its GitHub release.
 
 - Moved ESLint and Prettier hoisting and pre/post script settings to `pnpm-workspace.yaml`. npm no longer warns about these pnpm options during publication.
 - Isolated `npm pack` from the configuration variables pnpm injects into smoke tests.
+- Explicitly blocked the `unrs-resolver@1.11.1` postinstall script in pnpm. This clears the install warning for that version while keeping warnings for future versions.
 - Added this changelog to the repository and the npm package.
 
 ## [2.0.1](https://github.com/AlexeyGara/ag-base-types/releases/tag/v2.0.1) — 2026-12-23

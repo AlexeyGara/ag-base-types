@@ -7,3 +7,7 @@ publicHoistPattern:
 
 # Run declaration checks before Jest via pretest and pretest:coverage.
 enablePrePostScripts: true
+
+# Use the prebuilt binding. Keep the version exact so upgrades prompt a new review.
+allowBuilds:
+  'unrs-resolver@1.11.1': false
