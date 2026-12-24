@@ -27,6 +27,7 @@ void [plain, empty, something, defined, badEmptyPrimitive, badEmptyRecord, badEm
 	badPlainArray, badPlainMethod, badPlainDate, badSomething, badDefined];
 
 type AssertNever<T extends never> = T;
+type MissingNonnegativeLiterals = AssertNever<Exclude<ratio | percent, numberZeroOrMore>>;
 type RemovedLiterals = AssertNever<
 	| Extract<uint8, 9>
 	| Extract<int8, 9 | -9 | -11 | -12 | -13 | -14>
