@@ -88,8 +88,12 @@ type alpha100 = 		percent;
 type uintMoreZero = 	Exclude<uint, 0>;
 /** A representative union for positive numbers. {@link asGreater0} maps nonpositive values and NaN to 1 and preserves positive infinity. */
 type numberMoreZero = 	0.1 | 0.25 | 0.3 | 0.5 | 0.7 | 0.75 | 0.9 | 1.0 | 1.1 | 1.5 | 2 | 10 | 100 | 1000;
-/** A representative union for nonnegative numbers. {@link as0orGreater} maps negative values and NaN to 0 and preserves positive infinity. */
-type numberZeroOrMore = numberMoreZero | 0;
+/**
+ * A representative union for nonnegative numbers.
+ * The explicit `0` keeps zero valid even if {@link ratio} and {@link percent} later exclude it.
+ * {@link as0orGreater} maps negative values and NaN to 0 and preserves positive infinity.
+ */
+type numberZeroOrMore = numberMoreZero | 0 | ratio | percent;
 /** A representative union of the library’s integer literals. See {@link asInt} for a signed runtime conversion. */
 type integer = 			uint | int | uintMoreZero;
 /** A representative union of integer and nonnegative fractional literals. */
