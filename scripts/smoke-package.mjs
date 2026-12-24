@@ -14,16 +14,20 @@ const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'ag-base-types-smoke-'));
 const fixturesRoot = path.join(projectRoot, 'test/smoke/fixtures');
 
 try {
+	// pnpm exports its own settings as npm_config_* when it runs a script.
+	// Let npm pack read its own config just as the standalone publish step does.
+	const packEnv = Object.fromEntries(
+		Object.entries(process.env).filter(([key]) => !key.startsWith('npm_config_'))
+	);
+	packEnv.npm_config_cache = path.join(tempRoot, 'npm-cache');
+
 	execFileSync('npm', [
 		'pack',
 		'--pack-destination',
 		tempRoot
 	], {
 		cwd: projectRoot,
-		env: {
-			...process.env,
-			npm_config_cache: path.join(tempRoot, 'npm-cache')
-		},
+		env: packEnv,
 		stdio: 'inherit'
 	});
 	const archiveName = (await readdir(tempRoot)).find((entry) => entry.endsWith('.tgz'));
