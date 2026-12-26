@@ -2,6 +2,7 @@
 	"$schema": "https://typedoc.org/schema.json",
 	"name": "AG Base Types",
 	"entryPoints": ["global.d.ts"],
+	"plugin": ["./scripts/typedoc-helper-redirects.mjs"],
 	"tsconfig": "tsconfig.declarations.json",
 	"out": "build/docs",
 	"readme": "none",

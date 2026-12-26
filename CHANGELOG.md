@@ -4,6 +4,8 @@ Release dates use UTC. Each version links to its GitHub release.
 
 ## [Unreleased](https://github.com/AlexeyGara/ag-base-types/compare/v3.0.0...develop)
 
+- Restored pre-v3 API links such as `functions/asInt8.html` by redirecting them to the corresponding methods on the `Global` interface.
+
 ## [3.0.0](https://github.com/AlexeyGara/ag-base-types/releases/tag/v3.0.0) — 2026-12-26
 
 - **Breaking TypeScript change** — the main entry point keeps types global and exposes helpers on the object returned by `init`. Import `@alexey-gara/ag-base-types/register` before calling global functions. Manual `init(globalThis)` still works at runtime.
