@@ -42,6 +42,7 @@ const smallAngle: degrees360 = 0.1;
 const red: colorRGB = 0xFF0000;
 const argbRed: colorARGB = 0xFFFF0000;
 const rgbaRed: colorRGBA = 0xFF0000FF;
+declare const colors: Global;
 // @ts-expect-error An RGB result needs explicit conversion to ARGB.
-const mixedColor: colorARGB = asColorRGB(red);
+const mixedColor: colorARGB = colors.asColorRGB(red);
 void [signedAngles, smallAngle, argbRed, rgbaRed, mixedColor];

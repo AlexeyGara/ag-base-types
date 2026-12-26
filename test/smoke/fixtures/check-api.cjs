@@ -5,6 +5,11 @@ const assert = require('node:assert/strict');
 const expectedFunctions = require('./global-functions.json');
 
 module.exports = function checkApi(api) {
+	if (api !== globalThis) {
+		for (const name of expectedFunctions) {
+			assert.equal(name in globalThis, false, name + ' must stay local before registration');
+		}
+	}
 	const called = new Set();
 	const check = (name, args, expected) => {
 		assert.equal(typeof api[name], 'function', `${name} must be installed`);

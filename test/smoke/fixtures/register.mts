@@ -3,6 +3,9 @@
 
 import '@alexey-gara/ag-base-types/register';
 
+const sum: uint = plusUInt(1, 1, true);
+if (sum !== 2 || plusUInt !== globalThis.plusUInt) throw new Error('Missing registered helper');
+
 const angle: degrees360 = asDegrees360(-90);
 if (angle !== 270) throw new Error('ESM registration failed');
 

@@ -16,7 +16,7 @@ Reusable TypeScript base types and runtime helpers for bounded integers, numeric
   </a>
 </p>
 
-The package supports CommonJS and ESM. Its declarations make the types and utility signatures available throughout a TypeScript project. The runtime can install the utilities on a separate object or on `globalThis`.
+The package supports CommonJS and ESM. Both entry points make the types available throughout a TypeScript project. The main entry point provides helpers through the object returned by `init`. Import `@alexey-gara/ag-base-types/register` to install and declare global functions.
 
 ---
 
@@ -87,7 +87,7 @@ Use the main entry point to control where and when the helpers are installed. Us
 import init from '@alexey-gara/ag-base-types';
 
 const helpers = init({});
-const byte = helpers.asUInt8(300); // 255
+const byte: uint8 = helpers.asUInt8(300); // 255
 const angle = helpers.asDegrees360(-90); // 270
 ```
 
@@ -115,7 +115,7 @@ The initializer returns the same object with the helpers attached. When initiali
 
 ### Global runtime functions
 
-Put the registration import in the application entry point before any code that calls the globals.
+Import the registration entry point before any code that calls the globals. TypeScript sees the global functions throughout the compilation, including other files in the same project. At runtime the import must execute before the first call.
 
 ```ts
 import '@alexey-gara/ag-base-types/register';
@@ -123,11 +123,11 @@ import '@alexey-gara/ag-base-types/register';
 const percent: percent = asPercent(42.5);
 ```
 
-In an ESM JavaScript file use the same import. In CommonJS JavaScript use `require('@alexey-gara/ag-base-types/register')`. If you need to choose when to register, load the main entry point and call `init(globalThis)` instead.
+In an ESM JavaScript file use the same import. In CommonJS JavaScript use `require('@alexey-gara/ag-base-types/register')`. Calling `init(globalThis)` manually still installs the functions at runtime. TypeScript exposes them on the returned object (`const helpers = init(globalThis)`). Only the `/register` entry point supplies global function declarations.
 
 ### Global TypeScript declarations only
 
-Importing either entry point exposes the ambient declarations to the entire TypeScript project. To load declarations without running JavaScript, add the package in the consuming project's `tsconfig.json`.
+Use `import type {} from '@alexey-gara/ag-base-types'` to load global types without running JavaScript. You can also add the package to the consuming project's `tsconfig.json`.
 
 ```json
 {
@@ -137,7 +137,7 @@ Importing either entry point exposes the ambient declarations to the entire Type
 }
 ```
 
-Keep any other entries you already have in `types`, such as `node`. This form lets you use types like `uint8` or `PlainObject` immediately. Calls such as `asUInt8(200)` also require runtime registration.
+Keep any other entries you already have in `types`, such as `node`. This form lets you use types like `uint8` or `PlainObject` immediately. Both forms leave bare helper names such as `asUInt8` undeclared.
 
 The package provides separate declarations for NodeNext ESM and CommonJS and a fallback for classic Node resolution. The consuming project keeps its own TypeScript and ESLint settings.
 
@@ -202,9 +202,9 @@ pnpm run docs
 pnpm verify
 ```
 
-`pnpm verify` checks TypeScript, runs ESLint and Jest with 100% coverage thresholds, builds both module formats, and tests the actual npm tarball. Smoke checks call every declared global utility and compile references to every global type. TypeDoc builds the HTML API reference from `global.d.ts` into `build/docs` and fails the check if a declaration lacks documentation.
+`pnpm verify` checks TypeScript, runs ESLint and Jest with 100% coverage thresholds, builds both module formats, and tests the actual npm tarball. Smoke checks compile separate TypeScript projects for local and registered use. They check every global type, reject leaked helper names and run every helper in both modes. TypeDoc builds the HTML API reference from `global.d.ts` into `build/docs` and fails the check if a declaration lacks documentation.
 
-`pnpm type-check:declarations` checks `global.d.ts` with `skipLibCheck: false`. The test and build commands run this check, and the smoke checks validate the packed declarations as a consumer would.
+`pnpm type-check:declarations` checks `global.d.ts` and `types/global-helpers.d.ts` with `skipLibCheck: false`. The test and build commands run this check, and the smoke checks validate the packed declarations as a consumer would.
 
 ## Releases and npm publishing
 

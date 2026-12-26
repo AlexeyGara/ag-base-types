@@ -1,4 +1,4 @@
-// Packs the library, then runs every global utility and checks every ambient declaration.
+// Pack the library and check all helper signatures with and without global registration.
 // Uses isolated runtime and TypeScript consumers in a temporary directory, removed after the run.
 // Run with `pnpm smoke` or as part of `pnpm verify`.
 
@@ -43,9 +43,10 @@ try {
 		await cp(path.join(fixturesRoot, fixture), path.join(tempRoot, fixture));
 	}
 
-	const declarations = await readFile(path.join(projectRoot, 'global.d.ts'), 'utf8');
+	const declarations = await readFile(path.join(packageRoot, 'global.d.ts'), 'utf8');
 	const { statements } = ts.createSourceFile('global.d.ts', declarations, ts.ScriptTarget.ESNext, true);
-	const functions = statements.filter(ts.isFunctionDeclaration).map(({ name }) => name.text);
+	const helpers = statements.find((node) => ts.isInterfaceDeclaration(node) && node.name.text === 'Global');
+	const functions = helpers.members.map(({ name }) => name.text);
 	const functionNames = [...new Set(functions)].sort();
 	const typeNames = statements
 		.filter((statement) => ts.isTypeAliasDeclaration(statement) || ts.isInterfaceDeclaration(statement))
@@ -57,16 +58,28 @@ try {
 		'export type AllGlobalTypes = [',
 		...typeNames.map((name) => `  ${name},`),
 		'];',
-		'export type AllGlobalFunctions = [',
-		...functionNames.map((name) => `  typeof globalThis.${name},`),
-		'];',
+	].join('\n'));
+
+	// Keep the probes in separate TypeScript programs. One registration import affects every file.
+	await writeFile(path.join(tempRoot, 'consumer-probe.ts'), [
+		'type AssertNever<T extends never> = T;',
+		'export type NoGlobalHelpers = AssertNever<keyof Global & keyof typeof globalThis>;',
+		...functionNames.flatMap((name) => [
+			'// @ts-expect-error Only /register declares a bare helper.',
+			`export type Missing_${name} = typeof ${name};`,
+		]),
+	].join('\n'));
+	await writeFile(path.join(tempRoot, 'register-probe.ts'), [
+		'const helpers: Global = globalThis;',
+		...functionNames.map((name) => `helpers.${name} satisfies typeof ${name};`),
+		'export {};',
 	].join('\n'));
 
 	execFileSync(process.execPath, ['consumer.cjs'], { cwd: tempRoot, stdio: 'inherit' });
 	execFileSync(process.execPath, ['consumer.mjs'], { cwd: tempRoot, stdio: 'inherit' });
 
 	const compiler = path.join(projectRoot, 'node_modules/typescript/bin/tsc');
-	const checkTypes = (module, resolution, ...args) =>
+	const checkTypes = (fixture, module, resolution, ...args) =>
 		execFileSync(process.execPath, [
 			compiler,
 			'--strict',
@@ -76,20 +89,23 @@ try {
 			'--moduleResolution', resolution,
 			'ambient-probe.ts',
 			'ambient-types.ts',
+			`${fixture}-probe.ts`,
 			...args
 		], { cwd: tempRoot, stdio: 'inherit' });
 
 	for (const [source, output] of [['cts', 'cjs'], ['mts', 'mjs']]) {
 		for (const fixture of ['consumer', 'register']) {
-			checkTypes('NodeNext', 'NodeNext', '--outDir', 'compiled', `${fixture}.${source}`);
+			checkTypes(fixture, 'NodeNext', 'NodeNext', '--outDir', 'compiled', `${fixture}.${source}`);
 			execFileSync(process.execPath, [`compiled/${fixture}.${output}`], { cwd: tempRoot, stdio: 'inherit' });
 		}
 	}
 
 	for (const fixture of ['consumer', 'register']) {
-		checkTypes('ESNext', 'node', '--noEmit', `${fixture}.legacy.ts`);
+		checkTypes(fixture, 'ESNext', 'bundler', '--noEmit', `${fixture}.mts`);
+		checkTypes(fixture, 'ESNext', 'node', '--noEmit', `${fixture}.legacy.ts`);
 	}
-	checkTypes('NodeNext', 'NodeNext', '--noEmit', '--types', '@alexey-gara/ag-base-types');
+	checkTypes('consumer', 'ESNext', 'bundler', '--noEmit', 'type-only.ts');
+	checkTypes('consumer', 'NodeNext', 'NodeNext', '--noEmit', '--types', '@alexey-gara/ag-base-types');
 
 	console.log(`Package smoke checks passed for ${functionNames.length} global functions and ${typeNames.length} global types.`);
 } finally {
