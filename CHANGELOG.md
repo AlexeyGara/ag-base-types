@@ -2,10 +2,14 @@
 
 Release dates use UTC. Each version links to its GitHub release.
 
-## [Unreleased](https://github.com/AlexeyGara/ag-base-types/compare/v2.1.0...develop)
+## [Unreleased](https://github.com/AlexeyGara/ag-base-types/compare/v3.0.0...develop)
+
+## [3.0.0](https://github.com/AlexeyGara/ag-base-types/releases/tag/v3.0.0) — 2026-12-26
 
 - **Breaking TypeScript change** — the main entry point keeps types global and exposes helpers on the object returned by `init`. Import `@alexey-gara/ag-base-types/register` before calling global functions. Manual `init(globalThis)` still works at runtime.
 - Added isolated package checks for local helpers, type-only imports and global registration.
+
+[Changes in #16](https://github.com/AlexeyGara/ag-base-types/pull/16)
 
 ## [2.1.0](https://github.com/AlexeyGara/ag-base-types/releases/tag/v2.1.0) — 2026-12-24
 
