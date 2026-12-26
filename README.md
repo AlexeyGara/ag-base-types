@@ -160,6 +160,14 @@ The runtime helpers accept JavaScript numbers, including fractional values where
 
 `Empty` includes `null`, `undefined`, `0`, and `''`. `asDefault` returns the fallback for these values, `NaN`, and both infinities.
 
+### Migrating from 2.x to 3.0
+
+Types such as `uint` and `ratio` remain global. If a call like `plusUInt(1, 1)` now reports TS2304, choose the form that matches how you initialize the library.
+
+- With `const api = init({})`, call `api.plusUInt(1, 1)`.
+- With `init(globalThis)`, use the returned object or switch to `import '@alexey-gara/ag-base-types/register'` in the application entry point.
+- If you already import `@alexey-gara/ag-base-types/register`, existing global calls keep working.
+
 ### Migrating from 1.x to 2.0
 
 Version 2 changes which numeric literals TypeScript accepts directly. Runtime ranges and conversions stay the same. If an assignment or function argument fails to compile, use the conversion helper for the target type.
