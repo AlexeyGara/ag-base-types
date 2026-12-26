@@ -7,7 +7,7 @@
 	"readme": "none",
 	"githubPages": true,
 	"includeVersion": true,
-	"requiredToBeDocumented": ["Function", "TypeAlias", "Interface"],
+	"requiredToBeDocumented": ["Function", "Method", "TypeAlias", "Interface"],
 	"validation": {
 		"notDocumented": true
 	},
