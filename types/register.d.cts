@@ -1,3 +1,3 @@
-/// <reference path="../global.d.ts" />
+/// <reference path="./global-helpers.d.ts" />
 
 export {};
