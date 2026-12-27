@@ -2,9 +2,13 @@
 
 Release dates use UTC. Each version links to its GitHub release.
 
-## [Unreleased](https://github.com/AlexeyGara/ag-base-types/compare/v3.0.0...develop)
+## [Unreleased](https://github.com/AlexeyGara/ag-base-types/compare/v3.0.1...develop)
 
-- Restored pre-v3 API links such as `functions/asInt8.html` by redirecting them to the corresponding methods on the `Global` interface.
+## [3.0.1](https://github.com/AlexeyGara/ag-base-types/releases/tag/v3.0.1) — 2026-12-27
+
+- Restored all 102 pre-v3 helper links on GitHub Pages. URLs such as `functions/asInt8.html` now redirect to the corresponding method on the [`Global` interface](https://alexeygara.github.io/ag-base-types/interfaces/Global.html).
+
+[Changes in #19](https://github.com/AlexeyGara/ag-base-types/pull/19)
 
 ## [3.0.0](https://github.com/AlexeyGara/ag-base-types/releases/tag/v3.0.0) — 2026-12-26
 
