@@ -85,7 +85,7 @@
 	},
 	"packageManager": "pnpm@10.30.3",
 	"devDependencies": {
-		"@alexey-gara/ag-eslint-ts": "^1.2.2",
+		"@alexey-gara/ag-eslint-ts": "^1.2.3",
 		"@types/jest": "^30.0.0",
 		"eslint": "8.57.1",
 		"jest": "^30.2.0",
