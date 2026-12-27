@@ -149,6 +149,7 @@ The package provides separate declarations for NodeNext ESM and CommonJS and a f
 - Shared utility helpers for defined values, functions, arrays, and defaults.
 
 See the [generated API reference](https://alexeygara.github.io/ag-base-types/) for the latest stable release or [`global.d.ts`](./global.d.ts) for the current source.
+All helpers are documented on the [`Global` interface](https://alexeygara.github.io/ag-base-types/interfaces/Global.html). Use the permalink next to a method name to link directly to it, for example [`asInt8`](https://alexeygara.github.io/ag-base-types/interfaces/Global.html#asint8) or [`plusUInt`](https://alexeygara.github.io/ag-base-types/interfaces/Global.html#plusuint).
 
 `Something` accepts strings, booleans, numbers, and objects. `Defined` also accepts symbols and bigints. Both exclude null and undefined. `EmptyObject` is an object without property values. `PlainObject` accepts string-keyed records of JSON-shaped values, including nested records and arrays.
 
